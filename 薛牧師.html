@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>從個人靈交到全人醫治：薛牧師的靈命塑造與深度牧養特輯</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Serif TC & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
+    <!-- 配置 Tailwind 自定義色彩與字體 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F5',
+                        ivoryDark: '#F2EFE9',
+                        forest: '#2C4A3E',
+                        forestLight: '#3B6152',
+                        forestDark: '#1E332B',
+                        amberGold: '#C59B43',
+                        amberLight: '#E8D8B5',
+                        charcoal: '#2D3134',
+                        mutedGray: '#5C6368',
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 基礎字體與閱讀體驗設定 */
+        :root {
+            --base-font-size: 16px;
+        }
+        html {
+            font-size: var(--base-font-size);
+            background-color: #FAF8F5;
+            color: #2D3134;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        html.font-large {
+            --base-font-size: 19px;
+        }
+        
+        /* 雜誌風首字下沉與裝飾線 */
+        .editorial-dropcap::first-letter {
+            float: left;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 3.4rem;
+            line-height: 0.85;
+            padding-top: 4px;
+            padding-right: 12px;
+            padding-bottom: 4px;
+            color: #2C4A3E;
+            font-weight: 700;
+        }
+
+        /* 卡片微陰影與懸停動畫 */
+        .editorial-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(44, 74, 62, 0.1);
+            box-shadow: 0 4px 20px -2px rgba(44, 74, 62, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .editorial-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px -4px rgba(44, 74, 62, 0.1);
+            border-color: rgba(197, 155, 67, 0.4);
+        }
+
+        /* 標籤頁與手風琴過渡效果 */
+        .tab-btn.active {
+            background-color: #2C4A3E;
+            color: #FFFFFF;
+            border-color: #2C4A3E;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 800px;
+            opacity: 1;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* 列印樣式優化 */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #FFFFFF !important;
+                color: #000000 !important;
+            }
+            .editorial-card {
+                box-shadow: none !important;
+                border: 1px solid #CCCCCC !important;
+                break-inside: avoid;
+            }
+            section {
+                break-inside: avoid-page;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amberGold/20 selection:text-forestDark">
+
+    <!-- 頂部導覽列 (Sticky Navigation) -->
+    <header class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-forest/15 transition-all no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- 左側品牌/特輯識別 -->
+                <a href="#top" class="flex items-center space-x-2.5 group">
+                    <span class="w-8 h-8 rounded-lg bg-forest text-ivory flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-amberGold transition-colors">靈</span>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-forest text-sm sm:text-base tracking-wide">教會裝備特輯</span>
+                        <span class="text-[11px] text-mutedGray hidden sm:inline">薛牧師靈命塑造與深度牧養</span>
+                    </div>
+                </a>
+
+                <!-- 中間章節快速跳轉 (桌面版) -->
+                <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-charcoal/80">
+                    <a href="#chapter-1" class="hover:text-forest transition-colors py-1 border-b-2 border-transparent hover:border-amberGold">緣起與操練</a>
+                    <a href="#chapter-2" class="hover:text-forest transition-colors py-1 border-b-2 border-transparent hover:border-amberGold">見證與根基</a>
+                    <a href="#chapter-3" class="hover:text-forest transition-colors py-1 border-b-2 border-transparent hover:border-amberGold">有效傳福音</a>
+                    <a href="#chapter-4" class="hover:text-forest transition-colors py-1 border-b-2 border-transparent hover:border-amberGold">全人醫治</a>
+                    <a href="#chapter-5" class="hover:text-forest transition-colors py-1 border-b-2 border-transparent hover:border-amberGold">牧養原則</a>
+                </nav>
+
+                <!-- 右側工具按鈕：字級切換與列印 -->
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <!-- 字體大小切換 -->
+                    <button id="fontToggleBtn" type="button" onclick="toggleFontSize()" 
+                        class="inline-flex items-center px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-ivoryDark text-forest border border-forest/20 hover:bg-forest hover:text-white transition-all cursor-pointer"
+                        title="切換標準或放大字體，方便長輩與手機閱讀">
+                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                        </svg>
+                        <span id="fontToggleLabel">字級：標準</span>
+                    </button>
+
+                    <!-- 列印 / 儲存 PDF -->
+                    <button type="button" onclick="window.print()" 
+                        class="inline-flex items-center px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-forest text-white hover:bg-forestLight transition-all shadow-sm cursor-pointer"
+                        title="列印講義或另存為 PDF">
+                        <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span class="hidden sm:inline">列印 / PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 手機版與平板版快速橫向導覽列 -->
+            <div class="flex lg:hidden overflow-x-auto py-2.5 space-x-2 border-t border-forest/10 text-xs font-medium no-scrollbar">
+                <a href="#chapter-1" class="shrink-0 px-3 py-1 rounded-full bg-white text-forest border border-forest/15">一、緣起操練</a>
+                <a href="#chapter-2" class="shrink-0 px-3 py-1 rounded-full bg-white text-forest border border-forest/15">二、見證根基</a>
+                <a href="#chapter-3" class="shrink-0 px-3 py-1 rounded-full bg-white text-forest border border-forest/15">三、有效傳福音</a>
+                <a href="#chapter-4" class="shrink-0 px-3 py-1 rounded-full bg-white text-forest border border-forest/15">四、全人醫治</a>
+                <a href="#chapter-5" class="shrink-0 px-3 py-1 rounded-full bg-white text-forest border border-forest/15">五、牧養原則</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首屏橫幅 (Hero Section) -->
+    <section id="top" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-forest/10 bg-gradient-to-b from-ivoryDark/70 via-ivory to-ivory">
+        <!-- 背景裝飾紋理 -->
+        <div class="absolute top-0 right-0 -mt-16 -mr-16 w-72 h-72 rounded-full bg-amberGold/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -mb-16 -ml-16 w-80 h-80 rounded-full bg-forest/5 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <!-- 刊頭標籤 -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+                <span class="px-3.5 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-forest text-ivory">PASTORAL & SPIRITUAL FORMATION</span>
+                <span class="px-3.5 py-1 rounded-full text-xs font-medium bg-amberGold/15 text-forest border border-amberGold/30">教會同工裝備與牧養實務特輯</span>
+            </div>
+
+            <!-- 特輯主標題 -->
+            <h1 class="font-serif font-bold text-3xl sm:text-4xl md:text-5xl text-forest text-center leading-tight tracking-tight mb-5">
+                從個人靈交到全人醫治：<br class="hidden sm:inline">
+                <span class="text-charcoal">薛牧師的靈命塑造與深度牧養特輯</span>
+            </h1>
+
+            <!-- 副標題 -->
+            <p class="max-w-3xl mx-auto text-center text-base sm:text-lg text-mutedGray leading-relaxed mb-10">
+                信主年日久了，生命不一定自然成熟。唯透過每日清晨與主深交、清理內在屬靈「垃圾」、敏銳聖靈的福音出擊，以及結合聖經真理與輔導學的「全人醫治」，我們才能從單純傳授知識的「師傅」，成長為陪伴生命蛻變的「為父者」。
+            </p>
+
+            <!-- 核心經文引述框 -->
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 sm:p-8 border-l-4 border-amberGold shadow-sm mb-12">
+                <div class="flex items-start space-x-4">
+                    <div class="shrink-0 text-amberGold font-serif text-4xl leading-none select-none">“</div>
+                    <div>
+                        <p class="font-serif text-lg sm:text-xl text-forest font-semibold leading-relaxed mb-2">
+                            你們學基督的，師傅雖有一萬，為父的卻是不多，因為我在基督耶穌裡用福音生了你們。
+                        </p>
+                        <p class="text-xs sm:text-sm text-mutedGray font-medium tracking-wider">
+                            —— 哥林多前書 4 章 15 節（課程核心異象）
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 四階段核心架構總覽卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <a href="#chapter-1" class="editorial-card rounded-2xl p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold tracking-widest text-amberGold uppercase">STAGE 01</span>
+                            <span class="w-7 h-7 rounded-full bg-forest/10 text-forest flex items-center justify-center text-xs font-bold group-hover:bg-forest group-hover:text-white transition-colors">1</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-forest mb-1.5">個人靈命根基</h3>
+                        <p class="text-sm text-mutedGray leading-relaxed">每日晨更 90 分鐘操練、三大核心支柱與「給耶穌寫信」的親密靈交。</p>
+                    </div>
+                    <span class="mt-4 text-xs font-medium text-forest group-hover:translate-x-1 transition-transform inline-flex items-center">閱讀詳情 →</span>
+                </a>
+
+                <a href="#chapter-2" class="editorial-card rounded-2xl p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold tracking-widest text-amberGold uppercase">STAGE 02</span>
+                            <span class="w-7 h-7 rounded-full bg-forest/10 text-forest flex items-center justify-center text-xs font-bold group-hover:bg-forest group-hover:text-white transition-colors">2</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-forest mb-1.5">見證與教會穩固</h3>
+                        <p class="text-sm text-mutedGray leading-relaxed">學員突破懼怕放膽見證、老弟兄靈裡得飽足，成為教會危機中的穩定力量。</p>
+                    </div>
+                    <span class="mt-4 text-xs font-medium text-forest group-hover:translate-x-1 transition-transform inline-flex items-center">閱讀詳情 →</span>
+                </a>
+
+                <a href="#chapter-3" class="editorial-card rounded-2xl p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold tracking-widest text-amberGold uppercase">STAGE 03</span>
+                            <span class="w-7 h-7 rounded-full bg-forest/10 text-forest flex items-center justify-center text-xs font-bold group-hover:bg-forest group-hover:text-white transition-colors">3</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-forest mb-1.5">有效傳福音</h3>
+                        <p class="text-sm text-mutedGray leading-relaxed">敏銳聖靈感動，結合神學、護教與靈界真理的「12週慕道班」，決志率達九成。</p>
+                    </div>
+                    <span class="mt-4 text-xs font-medium text-forest group-hover:translate-x-1 transition-transform inline-flex items-center">閱讀詳情 →</span>
+                </a>
+
+                <a href="#chapter-4" class="editorial-card rounded-2xl p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold tracking-widest text-amberGold uppercase">STAGE 04</span>
+                            <span class="w-7 h-7 rounded-full bg-forest/10 text-forest flex items-center justify-center text-xs font-bold group-hover:bg-forest group-hover:text-white transition-colors">4</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-forest mb-1.5">全人醫治與重整</h3>
+                        <p class="text-sm text-mutedGray leading-relaxed">結合輔導學與聖靈工作，透過悔改、深度饒恕與棄絕偶像清理心靈垃圾。</p>
+                    </div>
+                    <span class="mt-4 text-xs font-medium text-forest group-hover:translate-x-1 transition-transform inline-flex items-center">閱讀詳情 →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要內容區塊容器 -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20 sm:space-y-28">
+
+        <!-- =========================================================
+             第一章：個人根基與課程緣起
+             ========================================================= -->
+        <section id="chapter-1" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-3">
+                <span class="px-3 py-1 rounded-md bg-forest text-ivory text-xs font-bold tracking-wider">第一章</span>
+                <span class="text-sm font-medium text-amberGold tracking-widest uppercase">ORIGIN & SPIRITUAL DISCIPLINE</span>
+            </div>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl md:text-4xl text-forest mb-6">
+                個人根基與課程緣起：從每天早晨 90 分鐘開始的轉化
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- 左側敘事文章 -->
+                <div class="lg:col-span-7 space-y-5 text-charcoal leading-relaxed">
+                    <p class="editorial-dropcap">
+                        2003 年秋天，薛牧師在臺灣參加完教會五十週年慶後返回美國，正式進入神學院攻讀三年制的道學碩士（M.Div.）。當時正值 SARS 疫情期間，返美後先經歷了十天的居家隔離，隨後便修習了神學院的第一門「靈命塑造」課程。這門課不僅更新了他的服事心態，更成為他生命與事奉的重要里程碑。
+                    </p>
+                    <p>
+                        受這門課程的激勵，薛牧師立下了一個堅定的屬靈習慣：<strong>每天早晨 6:30 至 8:00 進行 90 分鐘的安靜靈修</strong>。他發現這段時光非但不漫長，反而無比甘甜美好。更奇妙的是，這個操練直接轉化了婚姻與家庭氛圍——牧師與師母每天起床後，各自先安靜親近神、不急著說話，等到靈裡都得著飽足後，才一起對話、共進早餐。如此一來，夫妻間因生活瑣事產生的摩擦與爭執幾乎完全消失。
+                    </p>
+                    <p>
+                        2003 年底，薛牧師進入洛杉磯當地華人教會（羅省國道會／播道會）擔任神學生實習傳道（MIP）。2004 年 6 月，他正式開辦第一班「靈命塑造」主日學，班級人數約 <strong>22 至 23 人</strong>（人數適中，既能保持群體互動熱度，又便於牧養關顧）。他將神學院院長<strong>劉富理牧師</strong>所教導的神學精髓進行「稀釋」與普及化，轉化為一般弟兄姊妹容易吸收、且能在日常生活中落實的屬靈操練。
+                    </p>
+                </div>
+
+                <!-- 右側重點資訊框：晨更與教學轉化 -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="editorial-card rounded-2xl p-6 bg-ivoryDark/50">
+                        <div class="flex items-center space-x-2 text-forest font-serif font-bold text-lg mb-3">
+                            <svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                            <span>黃金晨更律：先親近神，再對話</span>
+                        </div>
+                        <div class="space-y-3 text-sm text-charcoal/90">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-forest/10">
+                                <span class="font-bold text-forest">06:30 – 08:00</span>
+                                <span class="text-mutedGray">各自安靜靈修 90 分鐘</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-forest/10">
+                                <span class="font-bold text-amberGold">08:00 之後</span>
+                                <span class="text-mutedGray">心靈飽足後對話、共進早餐</span>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs text-mutedGray leading-relaxed">
+                            「如果早上起來先忙別的事情，人很容易焦躁吵架；先到神面前喝足了活水，家庭摩擦自然減到最低。」
+                        </p>
+                    </div>
+
+                    <!-- 教學方法調整對比卡 -->
+                    <div class="editorial-card rounded-2xl p-6">
+                        <span class="inline-block px-2.5 py-0.5 rounded text-xs font-semibold bg-amberGold/20 text-forest mb-2">教學實踐的智慧調整</span>
+                        <h4 class="font-serif font-bold text-lg text-forest mb-2">從「靈程札記」到「給耶穌寫信」</h4>
+                        <p class="text-sm text-mutedGray leading-relaxed mb-3">
+                            起初課程要求學員早晨禱告後，晚上回顧一整天並撰寫「靈程札記」。但薛牧師在教學中發現，這對忙碌的信徒（甚至神學生）而言時間與心力負擔極大，難以持久。
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-forest text-ivory text-sm leading-relaxed">
+                            <strong class="text-amberLight block mb-1">✨ 調整後的 daily 操練：</strong>
+                            改為鼓勵學員<strong>「每天寫一封信給耶穌」</strong>，以真誠、無壓力的書信對話向主傾心吐意，使每日靈交變得自然且可持續。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 靈命塑造三大核心支柱互動卡片 -->
+            <div class="mt-10">
+                <h3 class="font-serif font-bold text-xl text-forest mb-4 flex items-center">
+                    <span class="w-2 h-6 bg-amberGold rounded-full mr-3"></span>
+                    靈命塑造課程的三大核心支柱（點擊卡片查看操練重點）
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- 支柱一 -->
+                    <div onclick="togglePillar(this)" class="editorial-card rounded-2xl p-6 cursor-pointer select-none border-t-4 border-t-forest">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-amberGold tracking-wider">PILLAR 01</span>
+                            <span class="text-xs text-mutedGray bg-ivoryDark px-2 py-0.5 rounded">點擊展開/收合</span>
+                        </div>
+                        <h4 class="font-serif font-bold text-lg text-forest mb-2">1. 抓住上帝同在的應許</h4>
+                        <p class="text-sm text-mutedGray leading-relaxed">
+                            信仰不是冷冰冰的宗教儀式，而是在日常生活的每一個時刻，學習操練「覺察並經歷神的同在」。
+                        </p>
+                        <div class="pillar-detail mt-3 pt-3 border-t border-forest/10 text-xs text-charcoal/80 leading-relaxed">
+                            <strong>實踐方向：</strong>透過認識「什麼是靈命」與「靈命成長的重要性」，建立每日固定與主靈交的節奏，在讀經與禱告中真實支取神同在的平安與力量。
+                        </div>
+                    </div>
+
+                    <!-- 支柱二 -->
+                    <div onclick="togglePillar(this)" class="editorial-card rounded-2xl p-6 cursor-pointer select-none border-t-4 border-t-amberGold">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-amberGold tracking-wider">PILLAR 02</span>
+                            <span class="text-xs text-mutedGray bg-ivoryDark px-2 py-0.5 rounded">點擊展開/收合</span>
+                        </div>
+                        <h4 class="font-serif font-bold text-lg text-forest mb-2">2. 降服在上帝的主權之下</h4>
+                        <p class="text-sm text-mutedGray leading-relaxed">
+                            人生命中最大的難處往往在於「不肯順服」。唯有先在神面前學習降服主權，才能在群體中學習順服。
+                        </p>
+                        <div class="pillar-detail mt-3 pt-3 border-t border-forest/10 text-xs text-charcoal/80 leading-relaxed">
+                            <strong>實踐方向：</strong>放下自我中心與老我的堅持，在每一天的禱告中將主權交託給神；一個真正順服神的人，在教會與家庭中也才能溫柔地彼此順服。
+                        </div>
+                    </div>
+
+                    <!-- 支柱三 -->
+                    <div onclick="togglePillar(this)" class="editorial-card rounded-2xl p-6 cursor-pointer select-none border-t-4 border-t-forest">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-amberGold tracking-wider">PILLAR 03</span>
+                            <span class="text-xs text-mutedGray bg-ivoryDark px-2 py-0.5 rounded">點擊展開/收合</span>
+                        </div>
+                        <h4 class="font-serif font-bold text-lg text-forest mb-2">3. 重整與上帝生命的關係</h4>
+                        <p class="text-sm text-mutedGray leading-relaxed">
+                            許多信徒信主數十年，卻仍停留在表面。必須徹底檢視並重整自己與神之間的真實生命連結。
+                        </p>
+                        <div class="pillar-detail mt-3 pt-3 border-t border-forest/10 text-xs text-charcoal/80 leading-relaxed">
+                            <strong>實踐方向：</strong>不滿足於「週日禮拜堂裡的基督徒」，而是透過具體的靈命操練方法，讓基督的生命真正滲透到性格、情緒與日常抉擇之中。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             第二章：生命見證與危機中的穩固
+             ========================================================= -->
+        <section id="chapter-2" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-3">
+                <span class="px-3 py-1 rounded-md bg-forest text-ivory text-xs font-bold tracking-wider">第二章</span>
+                <span class="text-sm font-medium text-amberGold tracking-widest uppercase">TESTIMONIES & CHURCH STABILITY</span>
+            </div>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl md:text-4xl text-forest mb-4">
+                生命見證與危機中的穩固：屬靈根基如何托住教會
+            </h2>
+            <p class="text-mutedGray leading-relaxed mb-8">
+                第一期課程結束後，班上 23 位學員中超過半數都深刻肯定靈修操練帶來的滿足與更新。更令人意想不到的是，這些紮實建立的生命，在一年後教會遭遇重大分裂危機時，成為穩定教會的中流砥柱。
+            </p>
+
+            <!-- 互動式見證切換卡片 (Tabs) -->
+            <div class="editorial-card rounded-2xl overflow-hidden mb-10">
+                <div class="bg-ivoryDark/80 px-4 sm:px-6 pt-4 border-b border-forest/10">
+                    <div class="flex flex-wrap gap-2 pb-4" role="tablist">
+                        <button type="button" onclick="switchTestimony(0)" id="tab-btn-0" class="tab-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-forest/20 transition-all cursor-pointer">
+                            見證一：內向姐妹突破恐懼放膽傳福音
+                        </button>
+                        <button type="button" onclick="switchTestimony(1)" id="tab-btn-1" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-forest border border-forest/20 hover:bg-forest/5 transition-all cursor-pointer">
+                            見證二：80歲老弟兄靈裡得著真正飽足
+                        </button>
+                        <button type="button" onclick="switchTestimony(2)" id="tab-btn-2" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-forest border border-forest/20 hover:bg-forest/5 transition-all cursor-pointer">
+                            見證三：屬靈閱讀《心意更新》的果效
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 見證內容面板 -->
+                <div class="p-6 sm:p-8 bg-white">
+                    <!-- 見證一 -->
+                    <div id="testimony-panel-0" class="testimony-panel space-y-4">
+                        <div class="inline-flex items-center px-3 py-1 rounded-full bg-amberGold/15 text-forest text-xs font-semibold">
+                            生命突破：從沉默怯懦到放膽見證
+                        </div>
+                        <h3 class="font-serif font-bold text-xl sm:text-2xl text-forest">
+                            三位內向姐妹走出恐懼，主動向人分享福音
+                        </h3>
+                        <p class="text-charcoal leading-relaxed">
+                            班上有三位姐妹平日性格非常內向安靜，過去從來不敢在眾人面前開口說話，甚至連在小組裡公開禱告幾句話都做不到。然而經過靈命塑造課程的操練後，她們的生命經歷了驚人的翻轉，開始主動向周遭的人分享福音：
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-xl bg-ivory border border-forest/10">
+                                <h4 class="font-bold text-forest text-sm mb-1">● 周姐妹：主日學推動日從容分享 10 分鐘</h4>
+                                <p class="text-xs sm:text-sm text-mutedGray leading-relaxed">
+                                    過去在眾人面前完全說不出話的她，在教會主日學推動日受邀上台見證時，竟能從容不迫、毫無結巴地流暢分享長達 10 分鐘，令全教會驚訝不已。
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-ivory border border-forest/10">
+                                <h4 class="font-bold text-forest text-sm mb-1">● 84歲資深長輩姐妹：散步成為宣教工場</h4>
+                                <p class="text-xs sm:text-sm text-mutedGray leading-relaxed">
+                                    另一位在教會如長老般資深的姐妹（約 84 歲），以前從不敢向陌生人開口傳福音；操練之後，她天天在社區散步時把握機會向人傳福音，喜樂服事至今。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 見證二 -->
+                    <div id="testimony-panel-1" class="testimony-panel hidden space-y-4">
+                        <div class="inline-flex items-center px-3 py-1 rounded-full bg-amberGold/15 text-forest text-xs font-semibold">
+                            靈裡飽足：不再四處奔波尋找屬靈食物
+                        </div>
+                        <h3 class="font-serif font-bold text-xl sm:text-2xl text-forest">
+                            80 歲福音機構老同工含淚分享：「我終於得著真正的滿足」
+                        </h3>
+                        <p class="text-charcoal leading-relaxed">
+                            班上有一位曾在福音機構服事的老弟兄，上課時已高齡 80 歲（見證時 83 歲，後來蒙神恩典活到 102 歲；95 歲時考駕照還拿滿分 100 分，天天開車接送長者團契的弟兄姊妹聚會）。他在眾人面前流著眼淚分享：
+                        </p>
+                        <blockquote class="p-5 rounded-xl bg-ivory border-l-4 border-forest italic text-charcoal text-sm sm:text-base leading-relaxed">
+                            「過去我參加完主日崇拜後，心裡常常覺得空虛、沒有滿足感，所以主日結束後還要趕到另外一間教會去聚會，想要填補靈裡的乾渴。但自從參加靈命塑造課程、學會每天親自與神相交之後，我的靈裡得著了極大的豐富與飽足，再也不需要到處跑教會去尋找滿足了！」
+                        </blockquote>
+                        <p class="text-xs sm:text-sm text-mutedGray">
+                            薛牧師補充：一個靈命健康的人，對屬靈的供應一定會有渴慕；當他學會直接從神支取活水，生命便能湧流不息。
+                        </p>
+                    </div>
+
+                    <!-- 見證三 -->
+                    <div id="testimony-panel-2" class="testimony-panel hidden space-y-4">
+                        <div class="inline-flex items-center px-3 py-1 rounded-full bg-amberGold/15 text-forest text-xs font-semibold">
+                            真理更新：經典屬靈閱讀的催化力量
+                        </div>
+                        <h3 class="font-serif font-bold text-xl sm:text-2xl text-forest">
+                            四位學員特別見證：《心意更新》帶來的深遠影響
+                        </h3>
+                        <p class="text-charcoal leading-relaxed">
+                            除了每日的禱告與親近神，課程也搭配了經典屬靈書籍的閱讀操練。期末回饋時，有四位學員特別強調，閱讀《心意更新》這本書對他們的屬靈生命與價值觀重塑產生了極大的正面影響。
+                        </p>
+                        <div class="p-4 rounded-xl bg-ivory border border-forest/10 text-sm text-mutedGray leading-relaxed">
+                            透過「每日親近神（禱告靈交）」與「真理光照（讀經與屬靈閱讀）」雙管齊下，信徒的心思意念得以不斷被神更新變化，不再效法世界，而是察驗何為神善良、純全、可喜悅的旨意。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2005年教會分裂危機與轉機高亮框 -->
+            <div class="rounded-2xl bg-forest text-ivory p-6 sm:p-10 relative overflow-hidden shadow-md">
+                <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+                    <svg class="w-48 h-48" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L4 6v11l8 4 8-4V6l-8 3.5z"/></svg>
+                </div>
+                <div class="relative z-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amberGold text-forestDark text-xs font-bold mb-3">
+                        危機中的真實考驗（2005年）
+                    </span>
+                    <h3 class="font-serif font-bold text-xl sm:text-2xl text-white mb-4">
+                        當教會流失一半會友時，靈命塑造打下的根基成為重建關鍵
+                    </h3>
+                    <p class="text-ivory/90 text-sm sm:text-base leading-relaxed mb-4">
+                        2005 年（薛牧師神學院畢業前一年），該教會國語堂發生嚴重變故，原任牧師帶著約一半的會友（當時國語堂約 120 至 130 人）與幾乎所有年輕人離開另立教會，動盪甚至波及粵語堂與英語堂。教會頓時陷入極度低迷與老齡化——薛牧師實習第一年幾乎沒有人受洗，反而主持了 8 到 10 場葬禮。
+                    </p>
+                    <p class="text-ivory/90 text-sm sm:text-base leading-relaxed">
+                        在教會群龍無首、最混亂的時刻，留下來的長執與會友邀請即將畢業的薛牧師接任牧養。回顧那段艱難的建造歲月，正是先前透過<strong>「靈命塑造課程」</strong>為這批留下的會友打下了穩固的屬靈根基，使他們在風暴中依然緊緊抓住神，成為後來教會止跌回升、重新建造的重要力量。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             第三章：有效傳福音：兼顧「質」與「量」
+             ========================================================= -->
+        <section id="chapter-3" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-3">
+                <span class="px-3 py-1 rounded-md bg-forest text-ivory text-xs font-bold tracking-wider">第三章</span>
+                <span class="text-sm font-medium text-amberGold tracking-widest uppercase">EFFECTIVE EVANGELISM</span>
+            </div>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl md:text-4xl text-forest mb-4">
+                有效傳福音：兼顧「質」與「量」的系統化領人之路
+            </h2>
+            <p class="text-mutedGray leading-relaxed mb-8">
+                許多教會傳福音看似人數眾多，但決志後真正留下來紮根的比例卻極低。薛牧師指出，真正「有效」的傳福音，必須同時兼顧決志的<strong>「量」</strong>與生命穩固的<strong>「質」</strong>。
+            </p>
+
+            <!-- 有效傳福音的核心秘訣 -->
+            <div class="editorial-card rounded-2xl p-6 sm:p-8 mb-8 border-l-4 border-l-forest">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-3">
+                        <span class="text-xs font-bold text-amberGold tracking-widest uppercase">CORE SECRET OF EVANGELISM</span>
+                        <h3 class="font-serif font-bold text-xl sm:text-2xl text-forest">
+                            秘訣在於：「敏銳於聖靈的感動」
+                        </h3>
+                        <p class="text-sm sm:text-base text-charcoal leading-relaxed">
+                            借鏡宣教經典《一生奇遇記》（每天花時間親近神、領受感動後再精準出擊），傳福音不能只靠熱忱或口才。為什麼很多人對聖靈的引導很遲鈍？因為<strong>心裡充滿了屬靈「垃圾」</strong>、與神關係浮淺、或缺乏神話語的裝備。唯有先透過靈命塑造清理內在、與神建立親密關係，聖靈感動一來，傳福音就能準確結出果子。
+                        </p>
+                    </div>
+                    <!-- 果效數據亮點卡 -->
+                    <div class="shrink-0 bg-ivoryDark rounded-2xl p-5 text-center border border-forest/15 min-w-[210px]">
+                        <div class="text-xs font-semibold text-forest mb-1">系統慕道班結業決志率</div>
+                        <div class="font-serif font-black text-4xl sm:text-5xl text-amberGold my-1">90<span class="text-2xl">%</span></div>
+                        <div class="text-xs text-mutedGray leading-snug mt-2">
+                            上完 10–11 堂課以上者<br>每年穩定 <strong class="text-forest">30+ 人</strong> 紮實受洗
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互動式「12週系統性個人慕道班」課綱拆解器 -->
+            <div class="editorial-card rounded-2xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <h3 class="font-serif font-bold text-xl text-forest">
+                            「12 週系統性個人慕道班」黃金課程結構
+                        </h3>
+                        <p class="text-xs sm:text-sm text-mutedGray mt-1">
+                            一年開辦 3 期，每期 12 週（週二或週四晚上上課，並有代禱團隊背後守望）
+                        </p>
+                    </div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-forest/10 text-forest text-xs font-semibold self-start">
+                        7 課神學 + 5 課護教（含 3 大靈界真理）
+                    </span>
+                </div>
+
+                <!-- 互動模組切換按鈕 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                    <button type="button" onclick="selectCurriculum('theology')" id="curr-btn-theology"
+                        class="curr-btn p-4 rounded-xl text-left border-2 border-forest bg-forest text-white transition-all cursor-pointer">
+                        <div class="text-xs opacity-80 font-semibold">MODULE 01 • 7 堂課</div>
+                        <div class="font-serif font-bold text-base sm:text-lg mt-0.5">基礎神學紮根</div>
+                    </button>
+
+                    <button type="button" onclick="selectCurriculum('apologetics')" id="curr-btn-apologetics"
+                        class="curr-btn p-4 rounded-xl text-left border-2 border-forest/15 bg-ivory hover:border-amberGold text-forest transition-all cursor-pointer">
+                        <div class="text-xs text-amberGold font-semibold">MODULE 02 • 5 堂課</div>
+                        <div class="font-serif font-bold text-base sm:text-lg mt-0.5">理性護教答疑</div>
+                    </button>
+
+                    <button type="button" onclick="selectCurriculum('spiritual-realm')" id="curr-btn-spiritual-realm"
+                        class="curr-btn p-4 rounded-xl text-left border-2 border-forest/15 bg-ivory hover:border-amberGold text-forest transition-all cursor-pointer">
+                        <div class="text-xs text-amberGold font-semibold">MODULE 03 • 關鍵補足</div>
+                        <div class="font-serif font-bold text-base sm:text-lg mt-0.5">靈界認識三大真理</div>
+                    </button>
+                </div>
+
+                <!-- 課程模組詳細內容顯示區 -->
+                <div id="curriculum-detail-box" class="p-5 sm:p-6 rounded-xl bg-ivory border border-forest/10">
+                    <!-- 預設顯示基礎神學 -->
+                    <div id="curr-content-theology" class="space-y-3">
+                        <h4 class="font-serif font-bold text-lg text-forest">7 課「基礎神學」：用淺顯易懂的語言建立穩固信仰</h4>
+                        <p class="text-sm text-charcoal leading-relaxed">
+                            承襲自美國達拉斯神學院（Dallas Theological Seminary）的基要神學架構，薛牧師將深奧的神學概念轉化為慕道友聽得懂、且有充分聖經依據的真理教導，幫助慕道友在信主前就清楚明白救恩的本質、神的属性與新生命的意義，避免「糊裡糊塗信主、信完很快流失」的現象。
+                        </p>
+                    </div>
+
+                    <div id="curr-content-apologetics" class="hidden space-y-3">
+                        <h4 class="font-serif font-bold text-lg text-forest">5 課「護教課程」：濃縮近百本護教書籍，正面回應知識分子疑問</h4>
+                        <p class="text-sm text-charcoal leading-relaxed">
+                            針對理性思考較強（無神論、知識分子）的慕道友，若不先解開他們理性的心結，單講「信耶穌得永生」往往難以進入內心。這 5 堂護教課正面探討四大核心議題：
+                        </p>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-charcoal pt-1">
+                            <li class="p-2.5 bg-white rounded-lg border border-forest/10">✔ <strong>上帝真的存在嗎？</strong>（回應無神論與科學質疑）</li>
+                            <li class="p-2.5 bg-white rounded-lg border border-forest/10">✔ <strong>聖經真的可靠嗎？</strong>（歷史、考古與預言的印證）</li>
+                            <li class="p-2.5 bg-white rounded-lg border border-forest/10">✔ <strong>耶穌復活是真的嗎？</strong>（信仰最核心的歷史事實）</li>
+                            <li class="p-2.5 bg-white rounded-lg border border-forest/10">✔ <strong>為何一定要信基督教？</strong>（與一般勸人為善宗教的本質差異）</li>
+                        </ul>
+                    </div>
+
+                    <div id="curr-content-spiritual-realm" class="hidden space-y-3">
+                        <h4 class="font-serif font-bold text-lg text-forest">補足一般福音單張的盲點：聖經中的「靈界認識」三部分</h4>
+                        <p class="text-sm text-charcoal leading-relaxed">
+                            一般福音單張多半只講「上帝愛你、信耶穌生命改變」，卻很少提及靈界的真實光景，導致信徒信主後對靈界無知或易受迷惑。課程特別納入三個靈界關鍵課題：
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-xs sm:text-sm">
+                            <div class="p-3 bg-white rounded-lg border border-forest/10">
+                                <strong class="text-forest block mb-1">1. 天使的真相</strong>
+                                <span class="text-mutedGray">釐清天使是神所造的服役靈體，而非希臘神話中射箭的小頑童，認識聖經中的敬拜與屬靈秩序。</span>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg border border-forest/10">
+                                <strong class="text-forest block mb-1">2. 魔鬼與邪靈的真實性</strong>
+                                <span class="text-mutedGray">正視聖經中耶穌趕鬼的記載與今日邪靈附身的真實案例（薛牧師牧會期間曾處理過 6 次實際趕鬼案例），不輕忽黑暗權勢。</span>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg border border-forest/10">
+                                <strong class="text-forest block mb-1">3. 破除無知與宗教混淆</strong>
+                                <span class="text-mutedGray">幫助慕道友從真理認識靈界法則，遠離算命、風水、水晶等靈界破口，單單歸向真神。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             第四章：深度牧養：全人醫治與心靈重整
+             ========================================================= -->
+        <section id="chapter-4" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-3">
+                <span class="px-3 py-1 rounded-md bg-forest text-ivory text-xs font-bold tracking-wider">第四章</span>
+                <span class="text-sm font-medium text-amberGold tracking-widest uppercase">HOLISTIC HEALING & SOUL RESTORATION</span>
+            </div>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl md:text-4xl text-forest mb-4">
+                深度牧養：全人醫治與心靈重整（從師傅到為父者）
+            </h2>
+            <p class="text-charcoal leading-relaxed mb-8">
+                「你們學基督的，師傅雖有一萬，為父的卻是不多。」教會領袖不能只做傳授知識的「師傅」，更要成為陪伴生命長大成熟的「為父者」。這套薛牧師在教牧博士班（台灣新莊正道福音神學院亦有相關博士班課程）所學，並親自實踐於教會 <strong>40 多位核心同工與長者團契</strong>的<strong>「全人醫治與心靈重整」</strong>，結合了<strong>聖經神學、聖靈工作與基督教心理輔導學</strong>，旨在將信徒內心積壓多年的屬靈與心理「垃圾」徹底清理乾淨。
+            </p>
+
+            <!-- 全人醫治四步驟時間軸 -->
+            <div class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-forest before:via-amberGold before:to-forest/30">
+
+                <!-- 步驟 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-ivory bg-forest text-ivory font-serif font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        1
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] editorial-card rounded-2xl p-6">
+                        <span class="text-xs font-bold text-amberGold tracking-wider uppercase">STEP 01 • 根源診斷</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl text-forest mt-1 mb-2">
+                            建立完整基本與屬靈背景資料
+                        </h3>
+                        <p class="text-sm text-charcoal leading-relaxed">
+                            在進行深度牧養前，先全面了解受助者的成長背景、原生家庭創傷，以及<strong>過往的靈界經歷</strong>（例如：是否曾拜過偶像、算命、受過詛咒或參與異教儀式）。唯有找出心靈問題的真正根源，才能對症下藥。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 步驟 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-ivory bg-amberGold text-forestDark font-serif font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        2
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] editorial-card rounded-2xl p-6">
+                        <span class="text-xs font-bold text-amberGold tracking-wider uppercase">STEP 02 • 內在釋放</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl text-forest mt-1 mb-2">
+                            心靈重整基本禱告（核心：悔改與饒恕）
+                        </h3>
+                        <p class="text-sm text-charcoal leading-relaxed mb-3">
+                            在聖靈的光照下，帶領當事人誠實面對內在的罪與黑暗並認罪悔改。其中最關鍵、也最艱難的功課是<strong>「深度的饒恕」</strong>：
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-ivory border border-forest/10 text-xs sm:text-sm text-mutedGray leading-relaxed">
+                            <strong>真實牧養見證：</strong>薛牧師曾陪伴一位菲律賓姐妹痛哭一個多小時，傾吐亡夫二三十年前外遇帶來的深沉傷害；也陪伴一位 84 歲珠寶商老姐妹一句一句禱告放下數十年苦毒。當她們在神面前選擇饒恕後，整個人生徹底改變，服事充滿前所未有的喜樂！
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步驟 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-ivory bg-forest text-ivory font-serif font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        3
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] editorial-card rounded-2xl p-6">
+                        <span class="text-xs font-bold text-amberGold tracking-wider uppercase">STEP 03 • 斷開捆綁</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl text-forest mt-1 mb-2">
+                            執行「棄絕性禱告」與清理偶像媒介
+                        </h3>
+                        <p class="text-sm text-charcoal leading-relaxed mb-3">
+                            針對過去接觸過的異教偶像、風水、水晶等靈界媒介，帶領當事人奉主耶穌的名作明確的<strong>「棄絕性禱告」</strong>（必要時寫下棄絕禱告文），並妥善清理、銷毀相關物品（除偶像時需特別警醒禱告，防堵魔鬼攪擾）：
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-ivory border border-forest/10 text-xs sm:text-sm text-mutedGray leading-relaxed">
+                            <strong>真實牧養見證：</strong>一位在銀行工作的年輕姐妹，因花費數萬美金購買水晶擺陣而陷入嚴重精神混亂與靈界攪擾；經牧師帶領認罪、棄絕並丟棄價值兩萬多美金的水晶後，完全得著釋放，後來不僅完成大學與研究所學業，更進修宣教碩士投入關懷流浪者的事工。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步驟 4 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-ivory bg-amberGold text-forestDark font-serif font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        4
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] editorial-card rounded-2xl p-6">
+                        <span class="text-xs font-bold text-amberGold tracking-wider uppercase">STEP 04 • 身心復原</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl text-forest mt-1 mb-2">
+                            最終的「全人醫治禱告」
+                        </h3>
+                        <p class="text-sm text-charcoal leading-relaxed mb-3">
+                            當認罪悔改、饒恕苦毒與棄絕黑暗權勢都清理乾淨後，最後為當事人的身心靈破口獻上全人醫治的禱告，將醫治的主權與果效交託給神：
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-ivory border border-forest/10 text-xs sm:text-sm text-mutedGray leading-relaxed">
+                            <strong>真實牧養見證：</strong>薛牧師的高中老同學因脊椎嚴重受損、家庭關係緊張，平時必須仰賴助行器（Walker）才能勉強行走。在經歷心靈醫治與持續代禱半年後，他前來參加牧師博士班畢業典禮時竟奇蹟般完全不需要助行器，身心靈同得醫治與釋放！
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             第五章：牧養與服事的實用原則（Q&A 錦囊）
+             ========================================================= -->
+        <section id="chapter-5" class="scroll-mt-24">
+            <div class="flex items-center space-x-3 mb-3">
+                <span class="px-3 py-1 rounded-md bg-forest text-ivory text-xs font-bold tracking-wider">第五章</span>
+                <span class="text-sm font-medium text-amberGold tracking-widest uppercase">PASTORAL WISDOM & Q&A</span>
+            </div>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl md:text-4xl text-forest mb-4">
+                牧養與服事的實用原則（同工 Q&A 錦囊）
+            </h2>
+            <p class="text-mutedGray leading-relaxed mb-8">
+                在陪伴弟兄姊妹經歷心靈醫治的過程中，同工需要具備屬靈的耐心與智慧的界線。以下整理薛牧師在課程問答中分享的兩大關鍵實務原則：
+            </p>
+
+            <!-- 手風琴問答列表 -->
+            <div class="space-y-4">
+                <!-- Q1 -->
+                <div class="accordion-item open editorial-card rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 bg-white hover:bg-ivory/60 transition-colors cursor-pointer">
+                        <div class="flex items-center space-x-3">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-forest text-ivory font-serif font-bold text-sm flex items-center justify-center">Q1</span>
+                            <span class="font-serif font-bold text-base sm:text-lg text-forest">
+                                陪伴情緒潰堤、一直哭泣的弟兄姊妹時，同工該怎麼做？
+                            </span>
+                        </div>
+                        <svg class="accordion-icon w-5 h-5 text-amberGold shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content bg-ivory/40 border-t border-forest/10">
+                        <div class="p-6 space-y-4 text-sm sm:text-base text-charcoal leading-relaxed">
+                            <div class="flex items-start space-x-3">
+                                <span class="px-2.5 py-0.5 rounded bg-amberGold/20 text-forest font-bold text-xs mt-1 shrink-0">核心比喻</span>
+                                <p>
+                                    <strong>「饒恕與醫治就像剝洋蔥」</strong>——越往裡面剝越辣、越難觸及最深處的痛點。因此，同工千萬不要急著打斷對方，或想用一兩分鐘草草結束。
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 text-xs sm:text-sm">
+                                <div class="p-4 rounded-xl bg-white border border-forest/10">
+                                    <strong class="text-forest block mb-1">1. 給予充分時間耐心傾聽</strong>
+                                    <span class="text-mutedGray">讓受助者安靜、安全地把積壓在心底的委屈與眼淚慢慢傾吐出來，陪伴本身就是醫治的開始。</span>
+                                </div>
+                                <div class="p-4 rounded-xl bg-white border border-forest/10">
+                                    <strong class="text-forest block mb-1">2. 用神的話語溫柔引導</strong>
+                                    <span class="text-mutedGray">在充分傾聽之後，引用合宜的聖經真理安慰、堅固對方的心，引導其將目光轉向賜平安的主。</span>
+                                </div>
+                                <div class="p-4 rounded-xl bg-white border border-forest/10">
+                                    <strong class="text-forest block mb-1">3. 最後獻上醫治的禱告</strong>
+                                    <span class="text-mutedGray">醫治的時間與果效在神手中，但忠心為對方獻上全人醫治的代禱，是每一位牧者與同工的責任。</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="accordion-item open editorial-card rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 bg-white hover:bg-ivory/60 transition-colors cursor-pointer">
+                        <div class="flex items-center space-x-3">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-forest text-ivory font-serif font-bold text-sm flex items-center justify-center">Q2</span>
+                            <span class="font-serif font-bold text-base sm:text-lg text-forest">
+                                為異性進行「全人醫治禱告」時，有什麼必須嚴守的界線原則？
+                            </span>
+                        </div>
+                        <svg class="accordion-icon w-5 h-5 text-amberGold shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content bg-ivory/40 border-t border-forest/10">
+                        <div class="p-6 space-y-3 text-sm sm:text-base text-charcoal leading-relaxed">
+                            <div class="p-4 rounded-xl bg-forest text-ivory">
+                                <strong class="text-amberLight block mb-1">🛡️ 性別避嫌與同工配搭鐵則：</strong>
+                                牧者（例如男牧師）在為異性（姐妹）進行全人醫治禱告時，<strong>「絕對不可單獨進行」</strong>！現場必須有至少一位同性同工（姐妹）在旁陪同禱告與見證。
+                            </div>
+                            <p class="text-mutedGray text-sm">
+                                <strong>屬靈原因：</strong>深度心靈輔導與醫治禱告往往觸及人最脆弱的情感與黑暗權勢的爭戰；嚴守同工配搭原則，不僅是保護當事人與牧者的名聲，更是堵住一切試探與黑暗勢力攻擊的破口。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 (Footer) -->
+    <footer class="bg-forestDark text-ivory py-14 sm:py-16 border-t-4 border-amberGold">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-amberGold/20 text-amberGold font-serif font-bold text-xl">
+                靈
+            </div>
+            
+            <blockquote class="font-serif font-bold text-xl sm:text-2xl md:text-3xl text-white leading-relaxed">
+                「清理內在垃圾，與神建立真實、敏銳且健康的關係，<br class="hidden sm:inline">成為合神心意的器皿。」
+            </blockquote>
+
+            <p class="text-sm text-ivory/75 max-w-2xl mx-auto leading-relaxed">
+                無論是個人的靈命建造、有效的護教與宣教，或是全人身心靈的醫治，最終都指向同一件事——讓基督的生命在我們裡面完全掌權，使教會成為彼此相愛、滿有屬靈生命力的家。
+            </p>
+
+            <div class="pt-6 border-t border-ivory/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/60">
+                <span>薛牧師靈命塑造與深度牧養課程分享整理</span>
+                <span>本特輯內容歡迎用於各教會主日學、小組及同工裝備課程推廣閱讀</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 互動腳本 -->
+    <script>
+        /**
+         * 1. 字體大小切換（標準 / 放大，方便長輩與手機閱讀）
+         */
+        let isLargeFont = false;
+        function toggleFontSize() {
+            const htmlEl = document.documentElement;
+            const labelEl = document.getElementById('fontToggleLabel');
+            isLargeFont = !isLargeFont;
+            if (isLargeFont) {
+                htmlEl.classList.add('font-large');
+                labelEl.textContent = '字級：放大';
+            } else {
+                htmlEl.classList.remove('font-large');
+                labelEl.textContent = '字級：標準';
+            }
+        }
+
+        /**
+         * 2. 第一章：靈命塑造三大核心支柱卡片點擊展開/收合細節
+         */
+        function togglePillar(cardEl) {
+            const detailEl = cardEl.querySelector('.pillar-detail');
+            if (detailEl) {
+                detailEl.classList.toggle('hidden');
+            }
+        }
+
+        /**
+         * 3. 第二章：第一期學員見證分頁切換 (Tabs)
+         */
+        function switchTestimony(index) {
+            const panels = document.querySelectorAll('.testimony-panel');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            panels.forEach((panel, i) => {
+                if (i === index) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+
+            buttons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('active');
+                    btn.classList.remove('bg-white', 'text-forest');
+                } else {
+                    btn.classList.remove('active');
+                    btn.classList.add('bg-white', 'text-forest');
+                }
+            });
+        }
+
+        /**
+         * 4. 第三章：12週系統性個人慕道班課綱拆解器
+         */
+        function selectCurriculum(moduleKey) {
+            const keys = ['theology', 'apologetics', 'spiritual-realm'];
+            keys.forEach((key) => {
+                const btn = document.getElementById('curr-btn-' + key);
+                const content = document.getElementById('curr-content-' + key);
+                
+                if (key === moduleKey) {
+                    btn.classList.remove('bg-ivory', 'text-forest', 'border-forest/15');
+                    btn.classList.add('bg-forest', 'text-white', 'border-forest');
+                    // 調整按鈕內副標色彩
+                    const subLabel = btn.querySelector('div:first-child');
+                    if (subLabel) {
+                        subLabel.classList.remove('text-amberGold');
+                        subLabel.classList.add('opacity-80');
+                    }
+                    content.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('bg-forest', 'text-white', 'border-forest');
+                    btn.classList.add('bg-ivory', 'text-forest', 'border-forest/15');
+                    const subLabel = btn.querySelector('div:first-child');
+                    if (subLabel) {
+                        subLabel.classList.add('text-amberGold');
+                        subLabel.classList.remove('opacity-80');
+                    }
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        /**
+         * 5. 第五章：牧養原則 Q&A 手風琴切換
+         */
+        function toggleAccordion(btnEl) {
+            const itemEl = btnEl.closest('.accordion-item');
+            if (itemEl) {
+                itemEl.classList.toggle('open');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>照亮世界的光：更生團契與監獄事工分享</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --accent: #c59b27;
+      --bg: #f8f9fb;
+      --card-bg: #ffffff;
+      --text: #2d3748;
+      --text-muted: #5a6778;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    /* Hero Header */
+    header {
+      background: linear-gradient(135deg, #162b47 0%, #2c5282 100%);
+      color: #fff;
+      padding: 4rem 1.5rem 3.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #f6d365;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 960px;
+      margin: -2rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Quote Banner */
+    .quote-banner {
+      background: var(--card-bg);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      margin-bottom: 2.5rem;
+      font-size: 1.1rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .quote-banner span {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Section Cards */
+    section.card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    section.card h2 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--bg);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    section.card h2 .num {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    section.card h3 {
+      font-size: 1.12rem;
+      color: var(--primary-light);
+      margin: 1.4rem 0 0.6rem;
+    }
+
+    section.card p {
+      margin-bottom: 0.95rem;
+      text-align: justify;
+    }
+
+    /* Grid for 3 Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.2rem;
+    }
+
+    .pillar-box {
+      background: #f4f7fa;
+      border-top: 4px solid var(--primary-light);
+      border-radius: 8px;
+      padding: 1.3rem;
+    }
+
+    .pillar-box.accent {
+      border-top-color: var(--accent);
+    }
+
+    .pillar-box h4 {
+      font-size: 1.08rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar-box p {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 0;
+    }
+
+    /* Key Highlight List */
+    ul.clean-list {
+      margin: 0.6rem 0 1rem 1.4rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    /* Stats Strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1.4rem 0 0.5rem;
+    }
+
+    .stat-item {
+      background: #fffdf5;
+      border: 1px solid #f0e1b9;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-item .value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-item .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 2rem 1rem 3rem;
+    }
+
+    footer .note {
+      max-width: 720px;
+      margin: 0.5rem auto 0;
+      font-size: 0.82rem;
+      color: #8290a3;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff;
+        font-size: 11pt;
+      }
+      header {
+        background: #1e3a5f !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 1.8rem 1rem;
+      }
+      .container {
+        margin: 1rem auto;
+        max-width: 100%;
+      }
+      section.card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="eyebrow">信仰見證與生命教育專題</div>
+    <h1>照亮世界的光：更生團契與監獄事工分享</h1>
+    <p>從「我就是世界的光」出發，探討如何以愛與信仰承接生命、走入監獄關懷更生人，透過「預防、矯治、修復」三大面向，陪伴破碎的心與家庭重新看見盼望。</p>
+  </header>
+
+  <main class="container">
+
+    <div class="quote-banner">
+      「我的世界已被耶穌的光照亮，不只是我自己得著盼望與喜悅，也要從我的平台走出去，照亮身邊每一個需要的人。」
+      <span>—— 分享開場核心信息</span>
+    </div>
+
+    <!-- Section 1 -->
+    <section class="card">
+      <h2><span class="num">01</span> 序曲：從「被照亮」到「照亮他人」</h2>
+      <p>
+        兩千年前，耶穌成為人類生命真正的引導者。這道光象徵著內在世界的甦醒——如同迎著寧靜晨光與春天暖陽，讓人從過去的陰霾走向新的盼望與喜悅。
+      </p>
+      <p>
+        講者分享，真正的信仰不只是個人領受平靜，而是將這份光帶進現實的舞台：無論是走進教會、社區、安養機構，或是監獄與更生人的世界，每一份真誠的陪伴，都能讓原本覺得自己被世界遺忘的人，重新感受到被接納與尊重。
+      </p>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="card">
+      <h2><span class="num">02</span> 歲月的見證：愛與彼此扶持</h2>
+      <p>
+        在一次感恩會上，講者回顧與多年夥伴及長輩們的互動，深刻體會「彼此幫助、不離不棄」的價值。許多長者從四十多歲一路走到六十、八十歲，雖然歲月在臉上留下痕跡，但彼此守望的情誼卻越發堅定。
+      </p>
+      <p>
+        講者也提到，在更生團契的服事裡，無論是華人還是來自不同背景的朋友，每次相聚都提醒大家：人之所以能走出過去、重新站立，是因為有一群人願意把每一次聚會、每一個生命都看為珍貴。
+      </p>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="card">
+      <h2><span class="num">03</span> 獄中轉化：從「過街老鼠」到「生命發光」</h2>
+      <p>
+        許多受刑人從小在缺乏公平、充滿暴力與傷害的環境中長大，誤入歧途後進了監獄，常覺得自己就像「過街老鼠，人人喊打」，在絕望中看不到未來。
+      </p>
+      <ul class="clean-list">
+        <li><strong>悔改與閱讀的力量：</strong>講者分享一位在獄中信主、徹底悔改的弟兄案例。他在監獄裡大量閱讀（累積上千本書）、勤練寫作，後來不僅能參與創作與文字事工，更帶著信仰的動力去激勵其他同儕。</li>
+        <li><strong>心境的翻轉：</strong>過去他們覺得自己被社會拋棄；如今遇見信仰與群體的接納後，內心如同長出溫暖的光，不再只看到黑夜，而能看見生命的尊嚴與價值，進而成為去鼓勵別人的「光」。</li>
+      </ul>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="card">
+      <h2><span class="num">04</span> 犯罪預防、矯治與修復：三大核心方向</h2>
+      <p>
+        面對台灣及社會的犯罪問題，單靠監獄收容與懲罰並不足夠（收容人若缺乏支持，再犯率居高不下）。講者指出，真正的解決之道必須從三個面向同時著力：
+      </p>
+
+      <div class="pillars">
+        <div class="pillar-box">
+          <h4>1. 犯罪預防（關懷受刑人子女）</h4>
+          <p>重點關懷 18 歲以下、父母在監服刑的孩子。透過教會與志工長期陪伴讀書、生活照顧與品格教育，讓孩子不會因為家庭缺位而重蹈父母覆轍，降低下一代的犯罪風險。</p>
+        </div>
+        <div class="pillar-box accent">
+          <h4>2. 犯罪矯治（監獄與更生陪伴）</h4>
+          <p>進入監獄關懷收容人，並在出獄後提供更生支持、信仰造就與技能訓練，陪伴他們重新適應社會，避免回到原本的負面環境。</p>
+        </div>
+        <div class="pillar-box">
+          <h4>3. 修復與和諧（與神、與人、與己和好）</h4>
+          <p>犯罪破壞了人與社會、人與家庭的關係。透過耶穌基督的愛帶來饒恕與和睦，讓受刑人與家人、被害人及社會之間有機會重建信任與連結。</p>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="value">18歲以下</div>
+          <div class="label">犯罪預防重點關懷的受刑人子女</div>
+        </div>
+        <div class="stat-item">
+          <div class="value">500+ 間</div>
+          <div class="label">連結參與關懷與陪伴的教會與夥伴</div>
+        </div>
+        <div class="stat-item">
+          <div class="value">三大面向</div>
+          <div class="label">預防、矯治、修復式和諧並進</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="card">
+      <h2><span class="num">05</span> 獨輪車環島：用平衡與跌倒教會孩子「不放棄」</h2>
+      <p>
+        為了幫助更生人家庭的孩子與邊緣青少年建立自信，團隊推動了極具創意的<strong>「騎獨輪車環島」</strong>挑戰計畫。
+      </p>
+      <p>
+        獨輪車非常不容易學，幾乎每個人一開始都會摔倒。講者笑著回憶自己 64 歲時也跟著孩子們一起學騎獨輪車，每摔一次就笑一笑、再爬起來。他藉此告訴孩子們：
+      </p>
+      <ul class="clean-list">
+        <li><strong>失敗是成功的墊腳石：</strong>騎獨輪車沒有不跌倒的，重要的是跌倒後不要放棄，願意重新上車找到平衡。</li>
+        <li><strong>陪伴的力量：</strong>大人不是站在旁邊指揮，而是陪著孩子一起摔、一起騎、一起完成環島挑戰，讓孩子親身體會「我做得到」。</li>
+      </ul>
+    </section>
+
+    <!-- Section 6 -->
+    <section class="card">
+      <h2><span class="num">06</span> 個人歷程與異象呼召</h2>
+      <p>
+        講者最後回顧自己一路走來的生命軌跡：從小學畢業、就讀警官學校（警察大學），到後來赴美進修、接觸教會並領受呼召。這段跨越警界與信仰的經歷，讓他對「犯罪防治」與「人的軟弱」有更深一層的同理。
+      </p>
+      <p>
+        他引用使徒保羅「馬其頓的呼聲」作為結語：當我們聽見有需要的人在呼喚「請過來幫助我們」，就不該停留在舒適圈裡，而要順著上帝所給的異象與恩賜，勇敢走進監獄、社區與破碎的家庭，成為傳遞愛、尊嚴與和睦的使者。
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>整理自口述分享逐字稿 ｜ 可直接列印為 A4 講義或線上瀏覽</div>
+    <div class="note">註：原始語音辨識稿中部分專有名詞、數字與口語片段已依上下文語意校正並結構化重整，以利閱讀與保存。</div>
+  </footer>
+
+</body>
+</html>

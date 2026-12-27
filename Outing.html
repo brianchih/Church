@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林口亞太生態園區 - 活動解說與安全守則</title>
+    <style>
+        :root {
+            --primary: #2d5a27; /* 森林綠 */
+            --primary-light: #e8f3e6;
+            --accent: #e67e22; /* 活力橘 */
+            --danger: #c0392b; /* 警告紅 */
+            --danger-bg: #fdeaea;
+            --text-dark: #2c3e50;
+            --text-muted: #596a7a;
+            --bg-body: #f4f7f4;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-body);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2d5a27 0%, #4a8c41 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(45, 90, 39, 0.2);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .nav-pills a {
+            text-decoration: none;
+            color: var(--primary);
+            background: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            transition: all 0.2s;
+        }
+
+        .nav-pills a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 28px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--primary);
+        }
+
+        .card.warning-theme {
+            border-top-color: var(--danger);
+        }
+
+        .card.fun-theme {
+            border-top-color: var(--accent);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card.warning-theme h2 { color: var(--danger); border-bottom-color: var(--danger-bg); }
+        .card.fun-theme h2 { color: var(--accent); border-bottom-color: #fef0e6; }
+
+        h3 {
+            font-size: 1.15rem;
+            margin: 18px 0 10px;
+            color: var(--text-dark);
+        }
+
+        ul, ol {
+            padding-left: 22px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Callout Boxes */
+        .alert-box {
+            background-color: var(--danger-bg);
+            border-left: 4px solid var(--danger);
+            padding: 15px 18px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .alert-box strong {
+            color: var(--danger);
+        }
+
+        .tip-box {
+            background-color: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 15px 18px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .humor-quote {
+            background-color: #fff8f1;
+            border: 1px dashed var(--accent);
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: #9c4a0d;
+            font-size: 0.95rem;
+            margin: 12px 0;
+        }
+
+        /* Grid for 10 Rules */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .rule-item {
+            background: #f9fbf9;
+            border: 1px solid #e1eae1;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        .rule-num {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            text-align: center;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .lunch-banner {
+            background: #fff9e6;
+            border: 1px solid #f5d882;
+            padding: 16px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 40px;
+            padding-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            header { padding: 25px 15px; }
+            header h1 { font-size: 1.5rem; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>林口亞太生態園區 活動全攻略</h1>
+        <p>水彈槍戰 × 甩尾車 × 搗麻糬競賽 × 甲蟲生態課</p>
+        <span class="badge">主講教練：熊大虎 ｜ 核心宗旨：安全第一！</span>
+    </header>
+
+    <div class="nav-pills">
+        <a href="#rules-intro">默契與違規</a>
+        <a href="#paintball">水彈槍戰</a>
+        <a href="#lunch">午餐時間</a>
+        <a href="#drift">甩尾車</a>
+        <a href="#mochi">搗麻糬競賽</a>
+        <a href="#beetle">甲蟲生態課</a>
+    </div>
+
+    <!-- 1. 開場默契 -->
+    <section id="rules-intro" class="card warning-theme">
+        <h2>⚠️ 開場默契與「最開心」違規罰則</h2>
+        <p>教練解說規則時，若旁邊有人在聊天，<strong>請勿提醒或指責對方</strong>（小孩聊天大人也別唸）。教練會親自「關愛」他：</p>
+        <ul>
+            <li>被點名回答剛剛講的內容，答對過關；答不出來就會成為<strong>「全場最開心的人」</strong>：</li>
+        </ul>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">違規次數</th>
+                    <th>專屬「開心」懲罰</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>第一次違規</strong></td>
+                    <td>只給子彈不給槍，大家拿槍打你，你只能用手丟人。</td>
+                </tr>
+                <tr>
+                    <td><strong>第二次違規</strong></td>
+                    <td>改玩「解救人質」由你當人質（註：玩過上百場，人質從未活著出來）。</td>
+                </tr>
+                <tr>
+                    <td><strong>第三次違規</strong></td>
+                    <td>升級為<strong>「大獵殺」</strong>！你一人一隊，全場圍獵你（生命只有一條）。</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 2. 水彈槍戰 -->
+    <section id="paintball" class="card">
+        <h2>🔫 第一關：水彈槍戰（水晶寶寶）</h2>
+        
+        <h3>一、不適合／禁止參賽資格</h3>
+        <div class="alert-box">
+            <strong>請務必誠實評估（距離林口長庚車程約 25 分鐘）：</strong>
+            <ul>
+                <li><strong>健康因素：</strong>嚴重心臟病、高血壓、氣喘、癲癇、懷孕者。</li>
+                <li><strong>近期手術：</strong>三個月內動過重大手術、身上有縫線未完全癒合者（避免線頭繃開）。</li>
+                <li><strong>心理因素：</strong>想射別人但無法接受被打的人（俗稱「玻璃心」），建議當觀眾。</li>
+            </ul>
+        </div>
+
+        <h3>二、裝備操作與安全防禦</h3>
+        <ul>
+            <li><strong>面罩配戴（最嚴格規定）：</strong>戰場內<strong>絕對禁止脫下面罩</strong>。雙手捏兩側向外輕翻（發出啪啪聲代表快壞了，勿再硬翻），套上鬆緊帶後甩頭確認「視線絕不離開透明鏡片」。</li>
+            <li><strong>起霧怎麼辦？</strong>起霧看不到路時，直接站起來就會四面八方中彈，立刻有「參與感」，朝被打的方向反擊即可！</li>
+            <li><strong>槍枝操作：</strong>
+                <ul>
+                    <li>電源開關推至<strong>綠色區塊</strong>為開啟；未經教練允許偷開機者直接收槍。</li>
+                    <li>橘色按鈕為<strong>板機</strong>，拿到槍勿亂按、勿瞄準人、勿偷看槍管。</li>
+                    <li>底部電線為快速充電裝置，<strong>切勿觸摸或拉扯</strong>（潮濕環境有觸電風險）。</li>
+                </ul>
+            </li>
+            <li><strong>裝填與故障排除：</strong>
+                <ul>
+                    <li>槍倒拿，透明彈夾<strong>向左轉開</strong>裝彈，卡入後<strong>向右轉 2～3 圈（鬆鬆的即可）</strong>，轉太緊會斷裂且卡彈。</li>
+                    <li>沒子彈出去時：先對近距離牆壁開兩槍 → 沒聲音再對自己手掌前開兩槍確認 → 確定故障則<strong>高舉雙手</strong>主動找教練換槍（嚴禁裝壞槍騙人）。</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>三、戰場 10 大鐵律</h3>
+        <div class="rules-grid">
+            <div class="rule-item"><span class="rule-num">1</span><strong>走路要看路</strong><br>撞到牆壁只會自己痛，牆不會痛。</div>
+            <div class="rule-item"><span class="rule-num">2</span><strong>嚴禁奔跑</strong><br>場地多碎石，跌倒傷口大且容易被當成匍匐前進繼續掃射。</div>
+            <div class="rule-item"><span class="rule-num">3</span><strong>禁碰他人身體</strong><br>不可拉別人或抓小孩當人肉盾牌擋子彈。</div>
+            <div class="rule-item"><span class="rule-num">4</span><strong>禁爬高處</strong><br>勿爬到掩體或高處幻想當狙擊手。</div>
+            <div class="rule-item"><span class="rule-num">5</span><strong>禁撿地上子彈</strong><br>裝入槍會損壞槍枝；塞進乾口袋會被吸乾變小，回家丟進洗衣機會膨脹成一坨噁心的史萊姆，媽媽會進化成哥吉拉！</div>
+            <div class="rule-item"><span class="rule-num">6</span><strong>禁丟任何物品</strong><br>包含脫鞋子丟人皆禁止。</div>
+            <div class="rule-item"><span class="rule-num">7</span><strong>禁拿槍敲打</strong><br>開玩笑也不行，教練會直接以鎮暴槍反擊。</div>
+            <div class="rule-item"><span class="rule-num">8</span><strong>沒子彈不可離場</strong><br>打完就躲起來聊天或向隊友要（不可搶奪），勇敢撐到結束。</div>
+            <div class="rule-item"><span class="rule-num">9</span><strong>防止背後中槍吵架</strong><br>背後中槍八九不離十是自己人打的，切勿吵架，以免被教練鎮壓。</div>
+            <div class="rule-item"><span class="rule-num">10</span><strong>禁止近距離蓄意掃射</strong><br>距離過近會紅腫，惡意貼臉射擊會被判「泯滅人性」。</div>
+        </div>
+
+        <div class="tip-box">
+            <strong>🗺️ 戰場分區與彈藥獎勵：</strong>
+            <ul>
+                <li><strong>安全區（兩側後方三座掩體）：</strong>怕痛、想休息者可退守至此，可往外射擊，外人不可衝入近戰。</li>
+                <li><strong>搖滾區 / 勇者之塔（正中間）：</strong>無射擊距離限制，不怕死的勇者正面對決！</li>
+                <li><strong>暖身操與子彈數量：</strong>每人原訂 300 顆（兩場各 150 顆）。認真跳暖身操者，兩場都裝滿共 <strong>500 顆</strong>！沒認真跳裝一半，完全不跳只裝 <strong>1 顆</strong>。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 3. 午餐 -->
+    <div id="lunch" class="lunch-banner">
+        <div style="font-size: 2rem;">🍱</div>
+        <div>
+            <h3 style="margin: 0; color: #8c6600;">午餐補給時間</h3>
+            <p style="margin: 4px 0 0;">菜色：地瓜、滷肉飯、咖哩飯、高麗菜</p>
+        </div>
+    </div>
+
+    <!-- 4. 甩尾車 -->
+    <section id="drift" class="card fun-theme">
+        <h2>🏎️ 第二關：極速甩尾車</h2>
+        <ul>
+            <li><strong>座椅調整：</strong>上車先測試腳能否碰到踏板（<strong>先別踩</strong>，電源已啟動）。碰不到時，左手邊椅下扳鈕往下壓即可前後調整座椅。</li>
+            <li><strong>標準姿勢：</strong>扣好安全帶，<strong>雙手緊握方向盤、雙腳絕不可伸出車外</strong>（避免像螃蟹用腳滑時被後車追撞受傷）。卡住請直接舉手喊教練！</li>
+            <li><strong>踏板操作（極重要）：</strong>
+                <ul>
+                    <li>右腳＝<strong>油門</strong>（動力來源）</li>
+                    <li>左腳＝<strong>煞車</strong></li>
+                    <li><strong>嚴禁同時踩踏！</strong>否則車輛會瞬間斷電急停，易遭後車追撞閃到腰。</li>
+                </ul>
+            </li>
+            <li><strong>規則與圈數：</strong>非碰碰車，請勿惡意追撞。每人體驗 <strong>3 圈</strong>，第 3 圈過最後藍色彎道後減速靠左進站。</li>
+            <li><strong>名額計算：</strong>認人頭不認名額（共 28 人次），家長不想玩可將名額轉讓給小孩。</li>
+        </ul>
+        <div class="humor-quote">
+            💡 <strong>教練溫馨提醒：</strong>小孩開起來像賽車，媽媽開起來像甩尾；超過 14 歲以上的男生因體重關係，通常「只有尾車、沒有甩」😅。
+        </div>
+    </section>
+
+    <!-- 5. 搗麻糬 -->
+    <section id="mochi" class="card fun-theme">
+        <h2>🍡 第三關：聖誕節搗麻糬競賽</h2>
+        <ul>
+            <li><strong>分隊與懲罰預告：</strong>各家庭排成一排，透過猜拳挑選隊友分為 A、B 兩隊。任務失敗次數多的隊伍將派出代表拋兩枚銅板：出現人頭安全過關；若<strong>兩枚都是字</strong>，將接受 3000 psi 高壓空氣砲噴滿刮鬍泡變身「聖誕雪人」！</li>
+            <li><strong>安全注意事項：</strong>
+                <ul>
+                    <li>器具已綁在椅子上，<strong>絕對不要用手去扶</strong>，以免敲歪手腫得跟腳掌一樣。</li>
+                    <li>兩人面對面操作，旁人勿站正前方以免被抬起的木棍打到。</li>
+                </ul>
+            </li>
+            <li><strong>四首歌競賽節奏：</strong>
+                <ul>
+                    <li><strong>第一首歌：</strong><strong>大力敲下、輕輕抬起</strong>（原糯米黏性尚弱，大力抬起會整坨飛到對面隊友臉上！）。</li>
+                    <li><strong>第二～四首歌：</strong>可開始連續快速、大力敲擊。</li>
+                    <li>累了隨時換手，四首歌結束後比拚拉絲：<strong>麻糬先斷掉的組別落敗</strong>。</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- 6. 甲蟲生態課 -->
+    <section id="beetle" class="card">
+        <h2>🪲 第四關：甲蟲生態與「自我解救法」</h2>
+        <p>今天邀請到活生生的<strong>赫克力士長戟大兜蟲</strong>擔任示範嘉賓！</p>
+        
+        <h3>❓ 情境問題：甲蟲飛到身上緊抓不放，怎麼辦？</h3>
+        <ul>
+            <li><strong>錯誤做法：</strong>硬拉（尖銳爪子會鉤進肉裡，手受傷、蟲腳斷）、吹氣、拍打、抓頭、拿果凍誘惑、噴水（野外連雨都不怕）。</li>
+        </ul>
+
+        <div class="tip-box">
+            <strong>✅ 正確「自我解救法」（甲蟲的弱點）：</strong><br>
+            甲蟲天不怕地不怕，就怕被<strong>「搔癢」</strong>！<br>
+            牠<strong>尾部底下有一排毛板</strong>（相當於人類的腋下/胳肢窩）。只要伸出一隻食指輕輕撥弄尾部下方，牠就會受不了而鬆爪往前爬行，此時再拿其他物品或另一隻手順利接走即可，人蟲雙贏！
+        </div>
+    </section>
+
+    <footer>
+        <p>林口亞太生態園區 活動紀錄整理 ｜ 依現場解說逐字稿編排</p>
+    </footer>
+</div>
+
+</body>
+</html>

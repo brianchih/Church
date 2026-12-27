@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 02｜上帝既然全能又良善，為什麼世上還有苦難與不公？｜信仰的火種</title>
+  <style>
+    :root {
+      --bg-paper: #f8f5ee;
+      --bg-card: #fffdf8;
+      --ink-dark: #2c241b;
+      --ink-muted: #6e6253;
+      --accent-gold: #9a7438;
+      --accent-gold-light: #efe6d5;
+      --border-soft: #e2d8c5;
+      --accent-ink: #1f3a4d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      line-height: 1.85;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Top Nav */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--accent-ink);
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      background: var(--bg-card);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .back-link:hover {
+      background: var(--accent-gold-light);
+      border-color: var(--accent-gold);
+    }
+
+    .date-pill {
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* Article Card */
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 6px 24px rgba(44, 36, 27, 0.05);
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .badge-day {
+      background: var(--accent-ink);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .badge-cat {
+      background: var(--accent-gold-light);
+      color: var(--ink-dark);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: var(--accent-ink);
+      line-height: 1.4;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .qa-box {
+      border-left: 4px solid var(--accent-gold);
+      background: #f4eee1;
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 28px;
+    }
+
+    .qa-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .qa-question {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: var(--accent-ink);
+      margin: 28px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    ul {
+      margin: 12px 0 20px 24px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .quote-block {
+      margin: 24px 0;
+      padding: 16px 22px;
+      background: var(--bg-paper);
+      border: 1px dashed var(--accent-gold);
+      border-radius: 8px;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .reflection-box {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: #eef2f4;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-ink);
+    }
+
+    .reflection-box h3 {
+      font-size: 1rem;
+      color: var(--accent-ink);
+      margin-bottom: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      gap: 12px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .nav-btn {
+      flex: 1;
+      text-decoration: none;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      color: var(--ink-dark);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-light);
+    }
+
+    .nav-btn.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .nav-btn small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .nav-btn.next {
+      text-align: right;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    @media (max-width: 640px) {
+      .article-card { padding: 24px 18px; }
+      h1 { font-size: 1.4rem; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .nav-btn.next { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">← 返回月曆首頁</a>
+      <span class="date-pill">2027 / 01 / 02</span>
+    </nav>
+
+    <article class="article-card">
+      <div class="meta-row">
+        <span class="badge-day">Day 02</span>
+        <span class="badge-cat">思想與真理</span>
+      </div>
+
+      <h1>上帝既然是全能又良善的，為什麼世上還有苦難與不公？</h1>
+
+      <div class="qa-box">
+        <div class="qa-label">青年唐崇榮的疑問（Q）</div>
+        <div class="qa-question">
+          如果上帝真的全能，祂應該有能力消滅所有罪惡；如果祂真的良善，祂應該願意這麼做。那為什麼戰亂、貧窮、不公與無辜受苦的事情依然每天發生？
+        </div>
+      </div>
+
+      <h2>一、歷史脈絡：動盪年代裡最尖銳的「神義論」難題</h2>
+      <p>
+        這不僅是哲學上的經典難題，更是親歷戰火與社會動盪的華人青年最切身的痛問。計志文牧師自己曾在 1930 年代的中國見證無數戰亂與民不聊生，而 1950 年代的印尼華人社會同樣面臨政治與經濟的劇烈不安。對於滿懷正義感與思考力的青年唐崇榮來說，若信仰無法回應「惡與苦難從何而來」，就很容易被宣稱「能用革命消滅不公」的唯物史觀所吸引。
+      </p>
+
+      <h2>二、計志文牧師的核心解答（A）</h2>
+      <p>
+        面對這個尖銳的質問，計志文並非用廉價的安慰帶過，而是從聖經對人性、自由意志與終極審判的啟示，提出了三個關鍵的思考方向：
+      </p>
+      <ul>
+        <li>
+          <strong>苦難與不公的根源在於「濫用自由意志」：</strong>上帝創造的不是沒有選擇能力的機器人，而是能愛、也能拒絕愛的自由個體。真正的愛必須包含選擇的自由；而世上絕大多數的不公、欺壓與戰爭，正是人類誤用自由、背離上帝標準（即聖經所說的「罪」）所造成的結果。
+        </li>
+        <li>
+          <strong>沒有上帝的「絕對標準」，我們甚至無法定義「不公」：</strong>計志文常提醒青年，當我們指責一件事「不公義」時，心中其實已經預設了一把絕對公正的尺。如果這個世界真的沒有創造主、沒有道德律，只有弱肉強食的進化與物質碰撞，那麼「正義」與「不公」根本就失去了客觀意義。
+        </li>
+        <li>
+          <strong>上帝並非袖手旁觀，而是親自承擔苦難並保有終極審判：</strong>基督教與其他思想最大的不同，在於上帝沒有高高在上地迴避痛苦，而是透過耶穌基督親自進入人類的苦難、背負世人的罪債。至於暫時尚未伸張的正義，並不代表上帝失能，而是祂給予人悔改的寬容時間；在歷史的終點，必有公義的審判。
+        </li>
+      </ul>
+
+      <div class="quote-block">
+        「不要問為什麼上帝不立刻除滅所有的惡——因為如果祂今晚就照公義徹底清除一切罪惡，我們自己又站立得住嗎？」——佈道會中對「罪與寬容」的經典提醒（意譯整理）
+      </div>
+
+      <h2>三、帶給我們的後續影響</h2>
+      <p>
+        這個問題的釐清，讓唐崇榮不再把苦難視為推翻上帝的理由，反而看見人類需要的不只是政治或制度的革命，更是人心從罪中得拯救的根本更新。這份對「公義、罪性與十字架救贖」的深刻理解，日後成為唐崇榮佈道講台與護教學講座中最具感染力的核心主題之一。
+      </p>
+
+      <div class="reflection-box">
+        <h3>今日默想與思考</h3>
+        <p style="margin-bottom:0;">
+          當我們看到社會上的不公與痛苦時，我們是選擇在憤慨中對上帝關上心門，還是願意像基督一樣，在有限的處境中成為帶來公義與安慰的器皿？
+        </p>
+      </div>
+    </article>
+
+    <nav class="bottom-nav">
+      <a href="2027-01-01.html" class="nav-btn">
+        <small>上一天（2027-01-01）</small>
+        <span>Day 01：共產主義、唯物論與進化論的衝擊</span>
+      </a>
+      <a href="2027-01-03.html" class="nav-btn next disabled">
+        <small>下一天（2027-01-03）</small>
+        <span>Day 03 籌備中</span>
+      </a>
+    </nav>
+
+    <footer>
+      信仰的火種・計志文 × 唐崇榮 QA 每日日曆｜2027-01-02.html
+    </footer>
+  </div>
+</body>
+</html>

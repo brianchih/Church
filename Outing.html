@@ -11,6 +11,8 @@
             --accent: #e67e22; /* 活力橘 */
             --danger: #c0392b; /* 警告紅 */
             --danger-bg: #fdeaea;
+            --tech: #2980b9; /* 閃動藍 */
+            --tech-bg: #ebf5fb;
             --text-dark: #2c3e50;
             --text-muted: #596a7a;
             --bg-body: #f4f7f4;
@@ -104,13 +106,9 @@
             border-top: 5px solid var(--primary);
         }
 
-        .card.warning-theme {
-            border-top-color: var(--danger);
-        }
-
-        .card.fun-theme {
-            border-top-color: var(--accent);
-        }
+        .card.warning-theme { border-top-color: var(--danger); }
+        .card.fun-theme { border-top-color: var(--accent); }
+        .card.tech-theme { border-top-color: var(--tech); }
 
         h2 {
             color: var(--primary);
@@ -125,6 +123,7 @@
 
         .card.warning-theme h2 { color: var(--danger); border-bottom-color: var(--danger-bg); }
         .card.fun-theme h2 { color: var(--accent); border-bottom-color: #fef0e6; }
+        .card.tech-theme h2 { color: var(--tech); border-bottom-color: var(--tech-bg); }
 
         h3 {
             font-size: 1.15rem;
@@ -160,6 +159,15 @@
             padding: 15px 18px;
             border-radius: 6px;
             margin: 15px 0;
+        }
+
+        .result-box {
+            background-color: var(--tech-bg);
+            border-left: 4px solid var(--tech);
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin: 15px 0;
+            color: #1b4f72;
         }
 
         .humor-quote {
@@ -252,7 +260,7 @@
 <div class="container">
     <header>
         <h1>林口亞太生態園區 活動全攻略</h1>
-        <p>水彈槍戰 × 甩尾車 × 搗麻糬競賽 × 甲蟲生態課</p>
+        <p>水彈槍戰 × 甩尾車 × 閃動格子 × 搗麻糬競賽 × 甲蟲生態課</p>
         <span class="badge">主講教練：熊大虎 ｜ 核心宗旨：安全第一！</span>
     </header>
 
@@ -261,6 +269,7 @@
         <a href="#paintball">水彈槍戰</a>
         <a href="#lunch">午餐時間</a>
         <a href="#drift">甩尾車</a>
+        <a href="#grid">閃動格子</a>
         <a href="#mochi">搗麻糬競賽</a>
         <a href="#beetle">甲蟲生態課</a>
     </div>
@@ -383,11 +392,23 @@
         </div>
     </section>
 
-    <!-- 5. 搗麻糬 -->
-    <section id="mochi" class="card fun-theme">
-        <h2>🍡 第三關：聖誕節搗麻糬競賽</h2>
+    <!-- 5. 閃動格子 -->
+    <section id="grid" class="card tech-theme">
+        <h2>🟦 第三關：閃動格子</h2>
         <ul>
-            <li><strong>分隊與懲罰預告：</strong>各家庭排成一排，透過猜拳挑選隊友分為 A、B 兩隊。任務失敗次數多的隊伍將派出代表拋兩枚銅板：出現人頭安全過關；若<strong>兩枚都是字</strong>，將接受 3000 psi 高壓空氣砲噴滿刮鬍泡變身「聖誕雪人」！</li>
+            <li><strong>分隊方式：</strong>由各家庭排成一排，透過猜拳挑選隊友分為 <strong>A、B 兩隊</strong>（註：任務失敗次數較多的隊伍，後續將接受拋銅板與「聖誕雪人」高壓空氣砲刮鬍泡的終極考驗）。</li>
+            <li><strong>核心玩法：</strong>進行多輪反應力與移動對戰，考驗團隊默契——需快速<strong>踩中規定的目標顏色格子</strong>，同時閃避並<strong>避免踩到禁止顏色</strong>。</li>
+        </ul>
+        <div class="result-box">
+            <strong>⚔️ 戰況紀錄：</strong>經過多輪激烈交鋒後，兩隊實力相當，最終戰成<strong>不分上下</strong>！
+        </div>
+    </section>
+
+    <!-- 6. 搗麻糬 -->
+    <section id="mochi" class="card fun-theme">
+        <h2>🍡 第四關：聖誕節搗麻糬競賽</h2>
+        <ul>
+            <li><strong>懲罰預告（承接分隊任務）：</strong>任務失敗次數多的隊伍將派出代表拋兩枚銅板：出現人頭安全過關；若<strong>兩枚都是字</strong>，將接受 3000 psi 高壓空氣砲噴滿刮鬍泡變身「聖誕雪人」！</li>
             <li><strong>安全注意事項：</strong>
                 <ul>
                     <li>器具已綁在椅子上，<strong>絕對不要用手去扶</strong>，以免敲歪手腫得跟腳掌一樣。</li>
@@ -404,9 +425,9 @@
         </ul>
     </section>
 
-    <!-- 6. 甲蟲生態課 -->
+    <!-- 7. 甲蟲生態課 -->
     <section id="beetle" class="card">
-        <h2>🪲 第四關：甲蟲生態與「自我解救法」</h2>
+        <h2>🪲 第五關：甲蟲生態與「自我解救法」</h2>
         <p>今天邀請到活生生的<strong>赫克力士長戟大兜蟲</strong>擔任示範嘉賓！</p>
         
         <h3>❓ 情境問題：甲蟲飛到身上緊抓不放，怎麼辦？</h3>

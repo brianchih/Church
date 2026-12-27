@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 01｜面對共產主義、唯物論與進化論的衝擊｜信仰的火種</title>
+  <style>
+    :root {
+      --bg-paper: #f8f5ee;
+      --bg-card: #fffdf8;
+      --ink-dark: #2c241b;
+      --ink-muted: #6e6253;
+      --accent-gold: #9a7438;
+      --accent-gold-light: #efe6d5;
+      --border-soft: #e2d8c5;
+      --accent-ink: #1f3a4d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      line-height: 1.85;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Top Nav */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--accent-ink);
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      background: var(--bg-card);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .back-link:hover {
+      background: var(--accent-gold-light);
+      border-color: var(--accent-gold);
+    }
+
+    .date-pill {
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* Article Card */
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 6px 24px rgba(44, 36, 27, 0.05);
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .badge-day {
+      background: var(--accent-ink);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .badge-cat {
+      background: var(--accent-gold-light);
+      color: var(--ink-dark);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: var(--accent-ink);
+      line-height: 1.4;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .qa-box {
+      border-left: 4px solid var(--accent-gold);
+      background: #f4eee1;
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 28px;
+    }
+
+    .qa-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .qa-question {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: var(--accent-ink);
+      margin: 28px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    ul {
+      margin: 12px 0 20px 24px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .quote-block {
+      margin: 24px 0;
+      padding: 16px 22px;
+      background: var(--bg-paper);
+      border: 1px dashed var(--accent-gold);
+      border-radius: 8px;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .reflection-box {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: #eef2f4;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-ink);
+    }
+
+    .reflection-box h3 {
+      font-size: 1rem;
+      color: var(--accent-ink);
+      margin-bottom: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      gap: 12px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .nav-btn {
+      flex: 1;
+      text-decoration: none;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      color: var(--ink-dark);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-light);
+    }
+
+    .nav-btn.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .nav-btn small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .nav-btn.next {
+      text-align: right;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    @media (max-width: 640px) {
+      .article-card { padding: 24px 18px; }
+      h1 { font-size: 1.4rem; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .nav-btn.next { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">← 返回月曆首頁</a>
+      <span class="date-pill">2027 / 01 / 01</span>
+    </nav>
+
+    <article class="article-card">
+      <div class="meta-row">
+        <span class="badge-day">Day 01</span>
+        <span class="badge-cat">思想與真理</span>
+      </div>
+
+      <h1>面對共產主義、唯物論與進化論的衝擊，信仰還站得住嗎？</h1>
+
+      <div class="qa-box">
+        <div class="qa-label">青年唐崇榮的疑問（Q）</div>
+        <div class="qa-question">
+          如果世界只是物質構成、萬物是經由進化而來，人類歷史也只是階級鬥爭的結果，那上帝與聖經還真的是真理嗎？
+        </div>
+      </div>
+
+      <h2>一、歷史脈絡：1950 年代印尼青年的思想危機</h2>
+      <p>
+        唐崇榮在 12 歲時曾因計志文牧師在印尼泗水的奮興會而立志奉獻，但到了青少年時期（約 15 至 17 歲），當時東南亞華人社會與校園正強烈受到共產主義、馬克思唯物史觀與達爾文進化論的浪潮衝擊。對於極具思辨能力的年輕人而言，這些學說看起來既「科學」又具「歷史必然性」，使他一度對從小所信的基督教產生深刻動搖。
+      </p>
+
+      <h2>二、計志文牧師的核心解答（A）</h2>
+      <p>
+        1956 年底至 1957 年初，計志文再度前往印尼主領聚會。他在講道與對談中並未迴避這些現代思潮，而是從三個層次直指核心，重新喚醒了唐崇榮對真理的確認：
+      </p>
+      <ul>
+        <li>
+          <strong>區分「科學觀察」與「哲學預設」：</strong>進化論往往被包裝成無可置疑的科學事實，但其中關於「萬物完全偶然、沒有設計者」的部分，其實是一種<em>無神論的哲學假設</em>，並非實驗室能證明的結論。
+        </li>
+        <li>
+          <strong>指出唯物論無法解釋的「人」：</strong>如果人真的只是一堆化學物質與經濟生產關係的總和，那麼道德良知、對永恆的渴望、犧牲的愛與自我反省的意識，就都失去了根基與意義。
+        </li>
+        <li>
+          <strong>回歸聖經真理的權威與生命的真實經歷：</strong>理論可以辯論，但唯獨聖經所啟示的福音，能真正改變人的罪性、賜下勝過死亡與恐懼的生命力量。
+        </li>
+      </ul>
+
+      <div class="quote-block">
+        「年輕人，你不能只用別人的學說來推翻真理；你要親自面對基督，看看這本聖經到底是不是神的話。」——計志文牧師對青年疑問的提醒（意譯整理）
+      </div>
+
+      <h2>三、帶給我們的後續影響</h2>
+      <p>
+        這次思想難題得解，成為唐崇榮 17 歲（1957 年 1 月 9 日）正式回應蒙召的關鍵轉折。他體會到，傳道人不僅要有火熱的佈道熱情，更必須能在思想與哲學的戰場上，用清晰的真理回應每個時代的疑問——這也直接塑造了他日後「歸正福音運動」的鮮明特色。
+      </p>
+
+      <div class="reflection-box">
+        <h3>今日默想與思考</h3>
+        <p style="margin-bottom:0;">
+          在我們所處的 2027 年，有哪些看似「理所當然」的時代思潮（例如科技決定論、極端個人主義或消費主義），正在悄悄取代我們對真理的追問？
+        </p>
+      </div>
+    </article>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-btn">
+        <small>上一頁</small>
+        <span>返回 2027 年 1 月月曆</span>
+      </a>
+      <a href="2027-01-02.html" class="nav-btn next disabled">
+        <small>下一天（2027-01-02）</small>
+        <span>Day 02 籌備中</span>
+      </a>
+    </nav>
+
+    <footer>
+      信仰的火種・計志文 × 唐崇榮 QA 每日日曆｜2027-01-01.html
+    </footer>
+  </div>
+</body>
+</html>

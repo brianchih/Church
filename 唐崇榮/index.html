@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>信仰的火種｜計志文牧師 × 唐崇榮牧師 QA 每日日曆</title>
+  <title>似是而非？似非而是？真理何在？｜每日思辨與信仰問答日曆</title>
   <style>
     :root {
       --bg-paper: #f8f5ee;
@@ -39,14 +39,13 @@
       text-align: center;
       padding: 28px 16px 24px;
       border-bottom: 2px solid var(--accent-gold);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     header .subtitle {
       font-size: 0.9rem;
       letter-spacing: 0.18em;
       color: var(--accent-gold);
-      text-transform: uppercase;
       margin-bottom: 8px;
       font-family: system-ui, -apple-system, sans-serif;
     }
@@ -55,15 +54,36 @@
       font-size: 2rem;
       font-weight: 700;
       color: var(--ink-dark);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     header p {
       color: var(--ink-muted);
       font-size: 0.98rem;
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
     }
+
+    .sync-status {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .sync-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9a7438;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .sync-dot.ok { background: #2e7d32; }
+    .sync-dot.warn { background: #c67c00; }
 
     /* Navigation Tabs */
     .tabs {
@@ -96,13 +116,8 @@
       border-color: var(--accent-ink);
     }
 
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
+    .panel { display: none; }
+    .panel.active { display: block; }
 
     /* Calendar Controls */
     .calendar-card {
@@ -161,7 +176,7 @@
     }
 
     .day-cell {
-      min-height: 86px;
+      min-height: 92px;
       padding: 8px;
       border-radius: 8px;
       border: 1px solid var(--border-soft);
@@ -198,12 +213,12 @@
     }
 
     .day-badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       background: var(--accent-gold);
       color: #fff;
       padding: 2px 6px;
       border-radius: 4px;
-      align-self: flex-start;
+      white-space: nowrap;
     }
 
     .day-title {
@@ -279,12 +294,6 @@
     .index-item h3 {
       font-size: 1.12rem;
       color: var(--accent-ink);
-      margin-bottom: 4px;
-    }
-
-    .index-item p {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
     }
 
     footer {
@@ -307,10 +316,14 @@
 <body>
   <div class="container">
     <header>
-      <div class="subtitle">2027 每日信仰問答專題</div>
-      <h1>信仰的火種：計志文 × 唐崇榮</h1>
-      <p>系統整理計志文牧師在 1950 年代印尼佈道期間，如何解答青年唐崇榮的信仰與思想困惑。點選已亮起的日期，即可進入當日獨立的問答子頁。</p>
+      <div class="subtitle">真理探求者・每日思辨與問答日曆</div>
+      <h1>似是而非？似非而是？真理何在？</h1>
+      <p>收錄計志文牧師、唐崇榮牧師的經典對話，以及歷代與當代真理探求者的核心提問。點選已亮起的日期，即可進入當日問答。</p>
     </header>
+
+    <div class="sync-status" id="sync-status">
+      <span class="sync-dot"></span>正在同步 Google 表單最新問答資料...
+    </div>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('calendar', this)">月曆模式</button>
@@ -338,57 +351,140 @@
         type="text"
         id="search-input"
         class="search-box"
-        placeholder="搜尋問題關鍵字、分類或日期（例如：共產主義、進化論、2027-01-01）..."
+        placeholder="搜尋問題關鍵字、系列標籤或日期（例如：唐崇榮、進化論、2027-01-01）..."
         oninput="renderIndex()"
       />
       <div class="index-list" id="index-list"></div>
     </section>
 
     <footer>
-      信仰問答每日月曆・每篇獨立 HTML 檔案架構・自 2027/01/01 起連載
+      似是而非？似非而是？真理何在？｜由 Google 表單自動驅動更新
     </footer>
   </div>
 
   <script>
-    /**
-     * ============================================================
-     *  【每日 QA 獨立檔案索引清單】
-     *  之後每新增一天的獨立 HTML（例如 2027-01-02.html），
-     *  只要在這裡多加一筆物件，主月曆與問題索引就會自動更新！
-     * ============================================================
-     */
-    const qaIndex = [
+    // 您的 Google 試算表 CSV 讀取網址
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/19OsB3RBqf83mZvK0xYua4ydYk9E5IQMDoi-h1dBSWXs/gviz/tq?tqx=out:csv";
+
+    // 若離線或試算表尚未設為公開時使用的備援資料
+    const fallbackData = [
       {
         date: "2027-01-01",
-        dayLabel: "Day 01",
-        category: "思想與真理",
+        category: "唐崇榮",
         title: "面對共產主義、唯物論與進化論的衝擊，信仰還站得住嗎？",
-        summary: "青少年時期的唐崇榮受到唯物史觀與進化論動搖，計志文如何釐清科學與哲學預設，讓他重新確立聖經真理的根基。",
-        file: "2027-01-01.html"
+        file: "https://brianchih.github.io/Church/%E5%94%90%E5%B4%87%E6%A6%AE/2027-01-01.html"
       }
-      // 未來新增 Day 02 時，取消以下註解並修改內容即可：
-      // ,{
-      //   date: "2027-01-02",
-      //   dayLabel: "Day 02",
-      //   category: "蒙召與使命",
-      //   title: "當年輕人害怕回應呼召、想逃避作傳道人時怎麼辦？",
-      //   summary: "1957年1月9日那一晚，計志文講道中的呼召如何擊中唐崇榮內心。",
-      //   file: "2027-01-02.html"
-      // }
     ];
 
-    // 建立日期快取對照表
-    const qaMap = {};
-    qaIndex.forEach(item => { qaMap[item.date] = item; });
-
-    // 預設顯示 2027 年 1 月 (month 為 0-indexed，0 代表 1 月)
+    let qaIndex = [];
+    let qaMap = {};
     let currentYear = 2027;
-    let currentMonth = 0;
+    let currentMonth = 0; // 0 = 1 月
+
+    // 簡易且相容引號逗號的 CSV 解析器
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') {
+          cell += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          row.push(cell.trim());
+          cell = "";
+        } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(cell.trim());
+          if (row.some(c => c !== "")) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(c => c !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    // 從連結中自動擷取日期 (如 2027-01-01) 與上一層資料夾名稱 (如 唐崇榮)
+    function extractMetaFromRow(timestamp, title, url) {
+      let date = "";
+      const dateMatch = url.match(/(\d{4}-\d{2}-\d{2})/);
+      if (dateMatch) {
+        date = dateMatch[1];
+      } else {
+        // 若連結中沒有日期，改抓時間戳記裡的日期
+        const tsMatch = timestamp.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+        if (tsMatch) {
+          date = `${tsMatch[1]}-${tsMatch[2].padStart(2, "0")}-${tsMatch[3].padStart(2, "0")}`;
+        }
+      }
+
+      let category = "真理探求";
+      try {
+        const decoded = decodeURIComponent(url);
+        const parts = decoded.split("/").filter(Boolean);
+        if (parts.length >= 2) {
+          const folder = parts[parts.length - 2];
+          if (folder && folder !== "Church" && !folder.includes(".")) {
+            category = folder;
+          }
+        }
+      } catch (e) {}
+
+      return { date, category, title, file: url };
+    }
+
+    function applyData(items) {
+      qaIndex = items.filter(item => item.date && item.title && item.file);
+      qaIndex.sort((a, b) => a.date.localeCompare(b.date));
+      qaMap = {};
+      qaIndex.forEach(item => { qaMap[item.date] = item; });
+      renderCalendar();
+      renderIndex();
+    }
+
+    async function loadFromGoogleSheet() {
+      const statusEl = document.getElementById("sync-status");
+      try {
+        const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("無法讀取試算表");
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        // 略過標題列 (時間戳記, 主題, 連結)
+        const items = [];
+        for (let i = 1; i < rows.length; i++) {
+          const [ts = "", title = "", link = ""] = rows[i];
+          if (!title && !link) continue;
+          items.push(extractMetaFromRow(ts, title, link));
+        }
+
+        if (items.length > 0) {
+          applyData(items);
+          statusEl.innerHTML = `<span class="sync-dot ok"></span>已從 Google 表單自動同步（共 ${items.length} 篇問答）`;
+        } else {
+          applyData(fallbackData);
+          statusEl.innerHTML = `<span class="sync-dot warn"></span>試算表目前尚無資料，已顯示預設項目`;
+        }
+      } catch (err) {
+        applyData(fallbackData);
+        statusEl.innerHTML = `<span class="sync-dot warn"></span>目前無法連線 Google 試算表（請確認共用權限已設為「知道連結的使用者均可檢視」），已顯示備援資料`;
+      }
+    }
 
     function formatDate(year, month, day) {
-      const m = String(month + 1).padStart(2, "0");
-      const d = String(day).padStart(2, "0");
-      return `${year}-${m}-${d}`;
+      return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
     }
 
     function renderCalendar() {
@@ -400,14 +496,12 @@
       const firstDay = new Date(currentYear, currentMonth, 1).getDay();
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
 
-      // 補齊月初空白
       for (let i = 0; i < firstDay; i++) {
         const empty = document.createElement("div");
         empty.className = "day-cell empty";
         gridEl.appendChild(empty);
       }
 
-      // 產生當月每一天
       for (let day = 1; day <= daysInMonth; day++) {
         const dateStr = formatDate(currentYear, currentMonth, day);
         const qa = qaMap[dateStr];
@@ -416,11 +510,11 @@
           const link = document.createElement("a");
           link.href = qa.file;
           link.className = "day-cell has-qa";
-          link.title = `${qa.dayLabel}：${qa.title}`;
+          link.title = `${qa.category}｜${qa.title}`;
           link.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
               <span class="day-num">${day}</span>
-              <span class="day-badge">${qa.dayLabel}</span>
+              <span class="day-badge">${qa.category}</span>
             </div>
             <div class="day-title">${qa.title}</div>
           `;
@@ -453,10 +547,8 @@
 
       const filtered = qaIndex.filter(item =>
         item.date.includes(keyword) ||
-        item.dayLabel.toLowerCase().includes(keyword) ||
         item.category.toLowerCase().includes(keyword) ||
-        item.title.toLowerCase().includes(keyword) ||
-        item.summary.toLowerCase().includes(keyword)
+        item.title.toLowerCase().includes(keyword)
       );
 
       if (filtered.length === 0) {
@@ -470,11 +562,10 @@
         a.className = "index-item";
         a.innerHTML = `
           <div class="index-meta">
-            <span>${item.date}（${item.dayLabel}）</span>
+            <span>${item.date}</span>
             <span class="index-tag">${item.category}</span>
           </div>
           <h3>${item.title}</h3>
-          <p>${item.summary}</p>
         `;
         listEl.appendChild(a);
       });
@@ -487,9 +578,7 @@
       btn.classList.add("active");
     }
 
-    // 初始化
-    renderCalendar();
-    renderIndex();
+    loadFromGoogleSheet();
   </script>
 </body>
 </html>

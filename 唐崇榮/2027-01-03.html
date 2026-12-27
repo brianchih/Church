@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 03｜聖經是人寫的書，還是上帝所默示的真理？｜似是而非？似非而是？真理何在？</title>
+  <style>
+    :root {
+      --bg-paper: #f8f5ee;
+      --bg-card: #fffdf8;
+      --ink-dark: #2c241b;
+      --ink-muted: #6e6253;
+      --accent-gold: #9a7438;
+      --accent-gold-light: #efe6d5;
+      --border-soft: #e2d8c5;
+      --accent-ink: #1f3a4d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      line-height: 1.85;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Top Nav */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--accent-ink);
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      background: var(--bg-card);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .back-link:hover {
+      background: var(--accent-gold-light);
+      border-color: var(--accent-gold);
+    }
+
+    .date-pill {
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* Article Card */
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 6px 24px rgba(44, 36, 27, 0.05);
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .badge-day {
+      background: var(--accent-ink);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .badge-cat {
+      background: var(--accent-gold-light);
+      color: var(--ink-dark);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: var(--accent-ink);
+      line-height: 1.4;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .qa-box {
+      border-left: 4px solid var(--accent-gold);
+      background: #f4eee1;
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 28px;
+    }
+
+    .qa-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .qa-question {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: var(--accent-ink);
+      margin: 28px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    ul {
+      margin: 12px 0 20px 24px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .quote-block {
+      margin: 24px 0;
+      padding: 16px 22px;
+      background: var(--bg-paper);
+      border: 1px dashed var(--accent-gold);
+      border-radius: 8px;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .reflection-box {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: #eef2f4;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-ink);
+    }
+
+    .reflection-box h3 {
+      font-size: 1rem;
+      color: var(--accent-ink);
+      margin-bottom: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      gap: 12px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .nav-btn {
+      flex: 1;
+      text-decoration: none;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      color: var(--ink-dark);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-light);
+    }
+
+    .nav-btn.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .nav-btn small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .nav-btn.next {
+      text-align: right;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    @media (max-width: 640px) {
+      .article-card { padding: 24px 18px; }
+      h1 { font-size: 1.4rem; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .nav-btn.next { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">← 返回月曆首頁</a>
+      <span class="date-pill">2027 / 01 / 03</span>
+    </nav>
+
+    <article class="article-card">
+      <div class="meta-row">
+        <span class="badge-day">Day 03</span>
+        <span class="badge-cat">思想與真理</span>
+      </div>
+
+      <h1>聖經是人寫的書，還是上帝所默示的真理？</h1>
+
+      <div class="qa-box">
+        <div class="qa-label">青年唐崇榮的疑問（Q）</div>
+        <div class="qa-question">
+          聖經明明是幾十位不同時代、不同背景的人親手寫下來的，裡面也有詩歌、書信和歷史紀錄；我們怎麼能確定它不只是古代人的宗教著作，而是上帝自己的話？
+        </div>
+      </div>
+
+      <h2>一、歷史脈絡：信仰的權威基礎究竟在哪裡？</h2>
+      <p>
+        當一個年輕人開始用批判的眼光閱讀宗教經典時，最常浮現的「似是而非」的論點就是：<em>「既然執筆的是人，就一定帶有人的侷限與錯誤。」</em>在 1950 年代的東南亞，不少受現代教育與批判思潮影響的青年，也因此把聖經視為與其他古代文學無異的產物。若這個問題沒有釐清，信仰就只能建立在個人感覺上，而無法站穩在客觀的真理根基上。
+      </p>
+
+      <h2>二、計志文牧師的核心解答（A）</h2>
+      <p>
+        計志文牧師一生高舉聖經的權威，他在講道與對談中，從「作者的雙重性」、「內容的整體一致性」與「生命改變的明證」三個層次，回應了這個根本疑問：
+      </p>
+      <ul>
+        <li>
+          <strong>「人執筆」不等於「人發明」：</strong>聖經從來不否認是由人所寫，但聖經的默示觀如同音樂家使用不同的樂器——笛子、小提琴與鋼琴吹奏出各自的音色，然而真正決定樂曲內容與旋律的是那位作曲家與演奏家。上帝使用每位作者的語言、性格與經歷，卻由聖靈引導，使他們寫下的話語準確無誤地傳達上帝的心意。
+        </li>
+        <li>
+          <strong>跨越千年的驚人一致性：</strong>聖經成書橫跨約 1,500 年，由 40 多位背景迥異的作者（包括君王、漁夫、醫生、先知與稅吏）在三大洲、用三種語言寫成；然而從創世記到啟示錄，關於上帝的本性、人的罪性與救贖計劃，卻如同一部精密交織的交響樂，彼此呼應而沒有根本矛盾——這絕非純粹人為編纂所能做到。
+        </li>
+        <li>
+          <strong>只有真理能經歷時間考驗並更新生命：</strong>世上有無數暢銷一時的哲學與政治理論，往往幾十年就被後人推翻；唯獨聖經這本書，歷經無數帝王的禁毀與學者的質疑，至今仍能讓最頑梗的罪人悔改、讓絕望者重獲盼望，這正是它背後有活神同在的最強明證。
+        </li>
+      </ul>
+
+      <div class="quote-block">
+        「聖經是上帝的話，不是因為教會投票決定它是，而是它本身帶著創造者的權柄與生命力；你越是用誠實的心讀它，越會發現不是你在審判聖經，而是聖經在光照你。」——信仰問答核心提醒（意譯整理）
+      </div>
+
+      <h2>三、帶給我們的後續影響</h2>
+      <p>
+        重新確立「聖經是上帝所默示的真理」後，唐崇榮不再只是用人的頭腦去挑選自己喜歡的經文，而是以敬畏、嚴謹的態度研讀整本聖經。這份對聖經權威的堅信，後來也直接成為他創辦佈道團、講解《羅馬書》與《希伯來書》等長篇解經系列，並影響無數華人知識分子的堅實磐石。
+      </p>
+
+      <div class="reflection-box">
+        <h3>今日默想與思考</h3>
+        <p style="margin-bottom:0;">
+          在這個資訊氾濫、人人都在爭搶話語權的時代，當我們翻開聖經時，我們是把它當作「需要被我們審查的古代資料」，還是願意讓它成為檢視我們內心與時代思潮的「那把尺」？
+        </p>
+      </div>
+    </article>
+
+    <nav class="bottom-nav">
+      <a href="2027-01-02.html" class="nav-btn">
+        <small>上一天（2027-01-02）</small>
+        <span>Day 02：上帝既然全能又良善，為何還有苦難與不公？</span>
+      </a>
+      <a href="2027-01-04.html" class="nav-btn next disabled">
+        <small>下一天（2027-01-04）</small>
+        <span>Day 04 籌備中</span>
+      </a>
+    </nav>
+
+    <footer>
+      似是而非？似非而是？真理何在？｜計志文 × 唐崇榮 QA 每日日曆｜2027-01-03.html
+    </footer>
+  </div>
+</body>
+</html>

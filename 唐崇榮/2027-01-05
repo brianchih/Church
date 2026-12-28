@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 05｜只有基督教是真的嗎？其他宗教也有勸人為善，差在哪裡？｜似是而非？似非而是？真理何在？</title>
+  <style>
+    :root {
+      --bg-paper: #f8f5ee;
+      --bg-card: #fffdf8;
+      --ink-dark: #2c241b;
+      --ink-muted: #6e6253;
+      --accent-gold: #9a7438;
+      --accent-gold-light: #efe6d5;
+      --border-soft: #e2d8c5;
+      --accent-ink: #1f3a4d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      line-height: 1.85;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Top Nav */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--accent-ink);
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      background: var(--bg-card);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .back-link:hover {
+      background: var(--accent-gold-light);
+      border-color: var(--accent-gold);
+    }
+
+    .date-pill {
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* Article Card */
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 6px 24px rgba(44, 36, 27, 0.05);
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .badge-day {
+      background: var(--accent-ink);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .badge-cat {
+      background: var(--accent-gold-light);
+      color: var(--ink-dark);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: var(--accent-ink);
+      line-height: 1.4;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .qa-box {
+      border-left: 4px solid var(--accent-gold);
+      background: #f4eee1;
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 28px;
+    }
+
+    .qa-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .qa-question {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: var(--accent-ink);
+      margin: 28px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    ul {
+      margin: 12px 0 20px 24px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .quote-block {
+      margin: 24px 0;
+      padding: 16px 22px;
+      background: var(--bg-paper);
+      border: 1px dashed var(--accent-gold);
+      border-radius: 8px;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .reflection-box {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: #eef2f4;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-ink);
+    }
+
+    .reflection-box h3 {
+      font-size: 1rem;
+      color: var(--accent-ink);
+      margin-bottom: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      gap: 12px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .nav-btn {
+      flex: 1;
+      text-decoration: none;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      color: var(--ink-dark);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-light);
+    }
+
+    .nav-btn.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .nav-btn small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .nav-btn.next {
+      text-align: right;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    @media (max-width: 640px) {
+      .article-card { padding: 24px 18px; }
+      h1 { font-size: 1.4rem; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .nav-btn.next { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">← 返回月曆首頁</a>
+      <span class="date-pill">2027 / 01 / 05</span>
+    </nav>
+
+    <article class="article-card">
+      <div class="meta-row">
+        <span class="badge-day">Day 05</span>
+        <span class="badge-cat">思想與真理</span>
+      </div>
+
+      <h1>只有基督教是真的嗎？其他宗教也有勸人為善，差在哪裡？</h1>
+
+      <div class="qa-box">
+        <div class="qa-label">青年唐崇榮的疑問（Q）</div>
+        <div class="qa-question">
+          世界上有這麼多宗教，幾乎都在教人行善、修身、積德，條條大路通羅馬。基督教說「只有耶穌是道路、真理、生命」，會不會太排他、太武斷了？
+        </div>
+      </div>
+
+      <h2>一、歷史脈絡：多元文化下的「宗教相對論」</h2>
+      <p>
+        在 1950 年代的印尼與東南亞華人社會，佛教、儒家傳統、道教、伊斯蘭教與基督教並存。對於年輕一代來說，最常聽見的「似是而非」說法就是：<em>「宗教都是好的，都是勸人為善，何必爭執誰才是真的？」</em>然而，如果每個宗教對「神是誰」、「人是什麼」、「死後往哪去」的答案彼此矛盾，它們怎麼可能「全部都是對的」呢？
+      </p>
+
+      <h2>二、計志文牧師的核心解答（A）</h2>
+      <p>
+        計志文在佈道中非常清楚地指出，基督教與其他宗教最大的差別，不在於「道德教訓的高低」，而在於<strong>「救贖的方向」</strong>與<strong>「真理的獨一性」</strong>：
+      </p>
+      <ul>
+        <li>
+          <strong>人「找神」與神「找人」的根本差異：</strong>其他宗教大多是人靠自己的修行、功德、守律法或悟道，試圖一路往上爬去到達神；但基督教恰好相反，它宣告人因罪已經無力自救，因此是<em>上帝親自道成肉身，從天降下來尋找並拯救失喪的人</em>。
+        </li>
+        <li>
+          <strong>「勸人為善」不等於「解決罪的問題」：</strong>告訴一個已經掉進深淵、腿也摔斷的人「你應該努力往上爬」，雖然出發點是善的，卻救不了他的命。人類真正的問題不只是不知道什麼是善，而是<em>「立志為善由得我，只是行出來由不得我」</em>——我們需要的不只是老師，更需要一位救主。
+        </li>
+        <li>
+          <strong>真理本質上就是排他的：</strong>在數學裡，$1 + 1 = 2$ 不是因為 $2$ 很驕傲或排他，而是因為真理就是如此。如果耶穌真的如祂所宣告的，是唯一為人類的罪死在十字架上並從死裡復活的救主，那麼說「條條大路通羅馬」反而是在拿人的永恆開玩笑。
+        </li>
+      </ul>
+
+      <div class="quote-block">
+        「世界上有許多好老師，指著一條路說：『你照著走吧。』唯有耶穌說：『我就是道路。』」——福音核心的經典對比（意譯整理）
+      </div>
+
+      <h2>三、帶給我們的後續影響</h2>
+      <p>
+        這個洞見讓唐崇榮深刻體會到，傳福音不是出於文化優越感或宗教門派之爭，而是出於對真理的誠實與對靈魂的愛。日後他面對多元文化與宗教對話時，始終能既尊重對方的人格，又毫不妥協地高舉基督救恩的獨一性。
+      </p>
+
+      <div class="reflection-box">
+        <h3>今日默想與思考</h3>
+        <p style="margin-bottom:0;">
+          在日常生活裡，我們是靠著「自己夠不夠好、做得夠不夠多」來換取內心的平安，還是願意承認自己的有限，領受那份白白賜下的恩典？
+        </p>
+      </div>
+    </article>
+
+    <nav class="bottom-nav">
+      <a href="2027-01-04.html" class="nav-btn">
+        <small>上一天（2027-01-04）</small>
+        <span>Day 04：科學與信仰是彼此對立的，還是可以相容的？</span>
+      </a>
+      <a href="2027-01-06.html" class="nav-btn next disabled">
+        <small>下一天（2027-01-06）</small>
+        <span>Day 06 籌備中</span>
+      </a>
+    </nav>
+
+    <footer>
+      似是而非？似非而是？真理何在？｜計志文 × 唐崇榮 QA 每日日曆｜2027-01-05.html
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 04｜科學與信仰是彼此對立的，還是可以相容的？｜似是而非？似非而是？真理何在？</title>
+  <style>
+    :root {
+      --bg-paper: #f8f5ee;
+      --bg-card: #fffdf8;
+      --ink-dark: #2c241b;
+      --ink-muted: #6e6253;
+      --accent-gold: #9a7438;
+      --accent-gold-light: #efe6d5;
+      --border-soft: #e2d8c5;
+      --accent-ink: #1f3a4d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      line-height: 1.85;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Top Nav */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--accent-ink);
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      background: var(--bg-card);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .back-link:hover {
+      background: var(--accent-gold-light);
+      border-color: var(--accent-gold);
+    }
+
+    .date-pill {
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* Article Card */
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 6px 24px rgba(44, 36, 27, 0.05);
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .badge-day {
+      background: var(--accent-ink);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .badge-cat {
+      background: var(--accent-gold-light);
+      color: var(--ink-dark);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: var(--accent-ink);
+      line-height: 1.4;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .qa-box {
+      border-left: 4px solid var(--accent-gold);
+      background: #f4eee1;
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 28px;
+    }
+
+    .qa-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .qa-question {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: var(--accent-ink);
+      margin: 28px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    ul {
+      margin: 12px 0 20px 24px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .quote-block {
+      margin: 24px 0;
+      padding: 16px 22px;
+      background: var(--bg-paper);
+      border: 1px dashed var(--accent-gold);
+      border-radius: 8px;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .reflection-box {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: #eef2f4;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-ink);
+    }
+
+    .reflection-box h3 {
+      font-size: 1rem;
+      color: var(--accent-ink);
+      margin-bottom: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      gap: 12px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .nav-btn {
+      flex: 1;
+      text-decoration: none;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      color: var(--ink-dark);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-light);
+    }
+
+    .nav-btn.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .nav-btn small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .nav-btn.next {
+      text-align: right;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    @media (max-width: 640px) {
+      .article-card { padding: 24px 18px; }
+      h1 { font-size: 1.4rem; }
+      .bottom-nav { flex-direction: column; align-items: stretch; }
+      .nav-btn.next { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">← 返回月曆首頁</a>
+      <span class="date-pill">2027 / 01 / 04</span>
+    </nav>
+
+    <article class="article-card">
+      <div class="meta-row">
+        <span class="badge-day">Day 04</span>
+        <span class="badge-cat">思想與真理</span>
+      </div>
+
+      <h1>科學與信仰是彼此對立的，還是可以相容的？</h1>
+
+      <div class="qa-box">
+        <div class="qa-label">青年唐崇榮的疑問（Q）</div>
+        <div class="qa-question">
+          科學講求實驗、觀察與證據，但信仰似乎要求人「憑信心相信看不見的事」。在這個科學昌明的時代，信上帝是不是意味著與科學為敵？
+        </div>
+      </div>
+
+      <h2>一、歷史脈絡：「科學主義」製造的假對立</h2>
+      <p>
+        在 1950 年代，隨著自然科學與工業技術迅速發展，許多青年心中普遍存在一種「似是而非」的印象：認為科學正在一步步取代宗教，凡是科學無法在試管中檢驗的東西，就只是迷信。這種將「科學方法」無限上綱為「唯一真理標準」的態度，其實已經不再是科學本身，而是一種哲學立場——<strong>科學主義（Scientism）</strong>。
+      </p>
+
+      <h2>二、計志文牧師的核心解答（A）</h2>
+      <p>
+        面對青年對科學與信仰衝突的困惑，計志文與後續深受其影響的護教傳統，從三個清晰的角度拆解了這個迷思：
+      </p>
+      <ul>
+        <li>
+          <strong>真正的科學，本身就建立在「宇宙是有秩序的」信心上：</strong>科學家之所以願意做實驗並相信規律可重複，是因為預設了自然界不是混亂無序的。這正是聖經「上帝按智慧創造並托住萬有」的世界觀，也難怪近代科學的許多奠基者（如牛頓、克卜勒、法拉第）都是虔誠的基督徒。
+        </li>
+        <li>
+          <strong>科學回答「如何（How）」，信仰回答「為何（Why）」：</strong>科學可以精密分析一壺水在幾度沸騰、分子如何運動；但無法回答「這壺水是誰燒的？為什麼要為你泡這杯茶？」。前者探討物質運行的機制，後者探討目的、意義與價值，兩者在不同層次上彼此互補，而非互相排斥。
+        </li>
+        <li>
+          <strong>科學有其邊界，無法處理「愛、道德與永恆」：</strong>實驗室能測量腦波的變化，卻無法證明「母親的愛比恨更有價值」，也無法給予人勝過死亡的盼望。承認科學的有限，正是真正科學家與真理探求者該有的謙卑。
+        </li>
+      </ul>
+
+      <div class="quote-block">
+        「真理只有一個源頭：自然界是上帝寫的第一本書，聖經是上帝寫的第二本書。真正讀懂兩本書的人，不會把它們變成仇敵。」——信仰與科學關係的經典比喻（意譯整理）
+      </div>
+
+      <h2>三、帶給我們的後續影響</h2>
+      <p>
+        釐清科學與信仰的邊界後，青年唐崇榮不再需要在「理性思考」與「虔誠信仰」之間二選一。相反地，他日後在世界各地的大學與知識分子聚會中，經常以哲學、科學史與聖經真理對話，幫助無數理工與人文背景的學生走出「科學取代上帝」的迷思。
+      </p>
+
+      <div class="reflection-box">
+        <h3>今日默想與思考</h3>
+        <p style="margin-bottom:0;">
+          在 AI 與演算法高度發達的今天，我們是否也容易不知不覺把「數據與效率」當成衡量一切的最高標準，而忘了追問「我們為何而活」？
+        </p>
+      </div>
+    </article>
+
+    <nav class="bottom-nav">
+      <a href="2027-01-03.html" class="nav-btn">
+        <small>上一天（2027-01-03）</small>
+        <span>Day 03：聖經是人寫的書，還是上帝所默示的真理？</span>
+      </a>
+      <a href="2027-01-05.html" class="nav-btn next disabled">
+        <small>下一天（2027-01-05）</small>
+        <span>Day 05 籌備中</span>
+      </a>
+    </nav>
+
+    <footer>
+      似是而非？似非而是？真理何在？｜計志文 × 唐崇榮 QA 每日日曆｜2027-01-04.html
+    </footer>
+  </div>
+</body>
+</html>

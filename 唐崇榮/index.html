@@ -508,11 +508,18 @@
         const csvText = await res.text();
         const rows = parseCSV(csvText);
 
+        // 取得使用者當地的今日日期字串（格式：YYYY-MM-DD）
+        const now = new Date();
+        const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
         const items = [];
         for (let i = 1; i < rows.length; i++) {
           const [dateRaw = "", series = "", category = "", title = "", question = "", answer = "", quote = "", reflection = ""] = rows[i];
           const date = normalizeDate(dateRaw);
           if (!date || !title) continue;
+          // 只顯示日期小於或等於今天的問答（若您自己測試想偷看全部，可暫時在網址加上 ?preview=1）
+          const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
+          if (!isPreview && date > todayStr) continue;
           items.push({ date, series, category, title, question, answer, quote, reflection });
         }
 

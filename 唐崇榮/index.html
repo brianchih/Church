@@ -520,7 +520,7 @@
         qaMap = {};
         qaList.forEach(item => { qaMap[item.date] = item; });
 
-        statusEl.innerHTML = `<span class="sync-dot ok"></span>已從 Google 試算表「QA內容」同步（共 ${qaList.length} 篇問答）`;
+        statusEl.innerHTML = `<span class="sync-dot ok"></span>已從資料庫同步（共 ${qaList.length} 篇問答）`;
         renderCalendar();
         renderIndex();
 
@@ -531,7 +531,7 @@
           openReader(paramDate, false);
         }
       } catch (err) {
-        statusEl.innerHTML = `<span class="sync-dot warn"></span>無法讀取 Google 試算表（請確認共用權限已設為「知道連結的使用者均可檢視」）`;
+        statusEl.innerHTML = `<span class="sync-dot warn"></span>無法讀取（請確認權限）`;
         renderCalendar();
       }
     }

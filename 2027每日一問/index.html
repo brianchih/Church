@@ -377,6 +377,30 @@
     .nav-btn small { display: block; font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 2px; }
     .nav-btn.next { text-align: right; }
 
+    /* 訪客計數器樣式 */
+    .visitor-counter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 6px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+      box-shadow: 0 2px 8px rgba(44, 36, 27, 0.04);
+    }
+
+    .visitor-counter .vc-num {
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
     footer {
       text-align: center;
       margin-top: 40px;
@@ -457,7 +481,13 @@
     </section>
 
     <footer>
-      2027 敬畏耶和華是智慧的開端，認識至聖者便是聰明
+      <div>2027 敬畏耶和華是智慧的開端，認識至聖者便是聰明</div>
+      <!-- 訪客計數器 -->
+      <div class="visitor-counter" id="visitor-counter" title="累積造訪人次">
+        <span>累積造訪</span>
+        <span class="vc-num" id="vc-count">讀取中...</span>
+        <span>人次</span>
+      </div>
     </footer>
   </div>
 
@@ -733,7 +763,31 @@
       });
     }
 
+    // 全站跨裝置訪客計數器（使用 CounterAPI 免費接口，並附本地端備援）
+    async function updateVisitorCounter() {
+      const el = document.getElementById("vc-count");
+      const NAMESPACE = "brianchih-truth-2027";
+      const KEY = "homepage-visits";
+      try {
+        const res = await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/up`);
+        if (!res.ok) throw new Error("計數服務暫時無回應");
+        const data = await res.json();
+        if (typeof data.count === "number") {
+          el.textContent = data.count.toLocaleString("zh-TW");
+          return;
+        }
+        throw new Error("回傳格式異常");
+      } catch (err) {
+        // 若外部計數 API 無法連線，退回使用瀏覽器本地紀錄避免空白
+        const localKey = "truth2027_local_visits";
+        const count = (parseInt(localStorage.getItem(localKey) || "0", 10) || 0) + 1;
+        localStorage.setItem(localKey, String(count));
+        el.textContent = count.toLocaleString("zh-TW");
+      }
+    }
+
     loadData();
+    updateVisitorCounter();
   </script>
 </body>
 </html>

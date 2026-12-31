@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 敬畏耶和華是智慧的開端，認識至聖者便是聰明</title>
+  <style>
+    :root {
+      --bg-paper: #f8f5ee;
+      --bg-card: #fffdf8;
+      --ink-dark: #2c241b;
+      --ink-muted: #6e6253;
+      --accent-gold: #9a7438;
+      --accent-gold-light: #efe6d5;
+      --border-soft: #e2d8c5;
+      --accent-ink: #1f3a4d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      line-height: 1.8;
+      padding: 24px 16px 64px;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      padding: 28px 16px 24px;
+      border-bottom: 2px solid var(--accent-gold);
+      margin-bottom: 20px;
+    }
+
+    header .subtitle {
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .sync-status {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .sync-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9a7438;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .sync-dot.ok { background: #2e7d32; }
+    .sync-dot.warn { background: #c67c00; }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .tab-btn {
+      padding: 9px 22px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent-gold); color: var(--ink-dark); }
+    .tab-btn.active { background: var(--accent-ink); color: #fff; border-color: var(--accent-ink); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Calendar */
+    .calendar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(44, 36, 27, 0.05);
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .cal-header h2 { font-size: 1.4rem; color: var(--accent-ink); }
+
+    .cal-nav-btn {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      color: var(--ink-dark);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: background 0.2s;
+    }
+    .cal-nav-btn:hover { background: var(--accent-gold-light); }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .day-cell {
+      min-height: 92px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: #f5f1e8;
+      color: #a89d8d;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .day-cell.empty { background: transparent; border: none; }
+    .day-num { font-size: 0.9rem; font-weight: 600; }
+
+    .day-cell.has-qa {
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-gold);
+      color: var(--ink-dark);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .day-cell.has-qa:hover {
+      transform: translateY(-2px);
+      background: var(--accent-gold-light);
+      box-shadow: 0 4px 12px rgba(154, 116, 56, 0.2);
+    }
+
+    .day-badge {
+      font-size: 0.7rem;
+      background: var(--accent-gold);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .day-title {
+      font-size: 0.78rem;
+      line-height: 1.3;
+      color: var(--accent-ink);
+      font-weight: 500;
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Index Panel */
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: var(--bg-card);
+      margin-bottom: 20px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+    .search-box:focus { outline: none; border-color: var(--accent-gold); }
+
+    .index-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .index-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 16px 20px;
+      color: var(--ink-dark);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .index-item:hover { transform: translateX(4px); box-shadow: 0 4px 14px rgba(44, 36, 27, 0.08); }
+
+    .index-meta {
+      font-size: 0.82rem;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .index-tag {
+      background: var(--accent-gold-light);
+      color: var(--ink-dark);
+      padding: 1px 8px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+    }
+    .index-item h3 { font-size: 1.12rem; color: var(--accent-ink); font-family: "Noto Serif TC", Georgia, serif; }
+
+    /* Reader View */
+    .reader-container { max-width: 820px; margin: 0 auto; }
+
+    .reader-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .reader-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--accent-ink);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .reader-btn:hover { background: var(--accent-gold-light); border-color: var(--accent-gold); }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 6px 24px rgba(44, 36, 27, 0.05);
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      flex-wrap: wrap;
+    }
+    .badge-date { background: var(--accent-ink); color: #fff; font-size: 0.8rem; padding: 3px 10px; border-radius: 4px; }
+    .badge-series { background: var(--accent-gold); color: #fff; font-size: 0.78rem; padding: 3px 10px; border-radius: 4px; }
+    .badge-cat { background: var(--accent-gold-light); color: var(--ink-dark); font-size: 0.78rem; padding: 3px 10px; border-radius: 4px; }
+
+    .article-card h2.article-title {
+      font-size: 1.7rem;
+      color: var(--accent-ink);
+      line-height: 1.4;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .qa-box {
+      border-left: 4px solid var(--accent-gold);
+      background: #f4eee1;
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 24px;
+    }
+    .qa-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .qa-question { font-size: 1.12rem; font-weight: 600; color: var(--ink-dark); }
+
+    .answer-section h3 {
+      font-size: 1.18rem;
+      color: var(--accent-ink);
+      margin-bottom: 12px;
+    }
+    .answer-section p {
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .quote-block {
+      margin: 24px 0;
+      padding: 16px 22px;
+      background: var(--bg-paper);
+      border: 1px dashed var(--accent-gold);
+      border-radius: 8px;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .reflection-box {
+      margin-top: 28px;
+      padding: 18px 22px;
+      background: #eef2f4;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-ink);
+    }
+    .reflection-box h4 {
+      font-size: 0.98rem;
+      color: var(--accent-ink);
+      margin-bottom: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+    .nav-btn {
+      flex: 1;
+      text-align: left;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--accent-gold); background: var(--accent-gold-light); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-btn small { display: block; font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 2px; }
+    .nav-btn.next { text-align: right; }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.5rem; }
+      .days-grid { gap: 4px; }
+      .day-cell { min-height: 68px; padding: 5px; }
+      .day-title { display: none; }
+      .day-badge { font-size: 0.65rem; padding: 1px 4px; }
+      .article-card { padding: 24px 18px; }
+      .bottom-nav { flex-direction: column; }
+      .nav-btn.next { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="subtitle">2027 認識真理・每日思辨與問答日曆</div>
+      <h1>敬畏耶和華是智慧的開端，認識至聖者便是聰明</h1>
+      <p>直接讀取中，點選已亮起的日期即可閱讀完整問答、金句與默想。</p>
+    </header>
+
+    <div class="sync-status" id="sync-status">
+      <span class="sync-dot"></span>正在同步最新內容...
+    </div>
+
+    <div class="tabs" id="main-tabs">
+      <button class="tab-btn active" id="tab-calendar" onclick="switchTab('calendar')">月曆模式</button>
+      <button class="tab-btn" id="tab-index" onclick="switchTab('index')">問題索引目錄</button>
+    </div>
+
+    <!-- 月曆檢視 -->
+    <section id="panel-calendar" class="panel active">
+      <div class="calendar-card">
+        <div class="cal-header">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">← 上個月</button>
+          <h2 id="cal-month-title">2027 年 1 月</h2>
+          <button class="cal-nav-btn" onclick="changeMonth(1)">下個月 →</button>
+        </div>
+        <div class="weekdays">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div class="days-grid" id="days-grid"></div>
+      </div>
+    </section>
+
+    <!-- 索引檢視 -->
+    <section id="panel-index" class="panel">
+      <input
+        type="text"
+        id="search-input"
+        class="search-box"
+        placeholder="搜尋問題關鍵字、系列、分類或日期（例如：唐崇榮、進化論、2027-01-01）..."
+        oninput="renderIndex()"
+      />
+      <div class="index-list" id="index-list"></div>
+    </section>
+
+    <!-- 單日閱讀檢視 -->
+    <section id="panel-reader" class="panel">
+      <div class="reader-container">
+        <div class="reader-top-nav">
+          <button class="reader-btn" onclick="closeReader()">← 返回月曆首頁</button>
+          <button class="reader-btn" id="copy-link-btn" onclick="copyShareLink()">複製今日連結</button>
+        </div>
+        <article class="article-card" id="reader-content"></article>
+        <nav class="bottom-nav">
+          <button class="nav-btn" id="prev-day-btn"></button>
+          <button class="nav-btn next" id="next-day-btn"></button>
+        </nav>
+      </div>
+    </section>
+
+    <footer>
+      2027 敬畏耶和華是智慧的開端，認識至聖者便是聰明
+    </footer>
+  </div>
+
+  <script>
+    // 讀取「QA內容」工作表的 CSV 接口
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/19OsB3RBqf83mZvK0xYua4ydYk9E5IQMDoi-h1dBSWXs/gviz/tq?tqx=out:csv&sheet=QA%E5%85%A7%E5%AE%B9";
+
+    let qaList = [];
+    let qaMap = {};
+    let currentYear = 2027;
+    let currentMonth = 0; // 0 = 1 月
+    let currentDateStr = null;
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(cell.trim());
+          if (row.some(c => c !== "")) rows.push(row);
+          row = []; cell = "";
+        } else { cell += ch; }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(c => c !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    function normalizeDate(raw) {
+      if (!raw) return "";
+      const m = raw.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      if (!m) return raw.trim();
+      return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+    }
+
+    async function loadData() {
+      const statusEl = document.getElementById("sync-status");
+      try {
+        const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("無法連線");
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        // 取得使用者當地的今日日期字串（格式：YYYY-MM-DD）
+        const now = new Date();
+        const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+        const items = [];
+        for (let i = 1; i < rows.length; i++) {
+          const [dateRaw = "", series = "", category = "", title = "", question = "", answer = "", quote = "", reflection = ""] = rows[i];
+          const date = normalizeDate(dateRaw);
+          if (!date || !title) continue;
+          // 只顯示日期小於或等於今天的問答（若您自己測試想偷看全部，可暫時在網址加上 ?preview=1）
+          const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
+          if (!isPreview && date > todayStr) continue;
+          items.push({ date, series, category, title, question, answer, quote, reflection });
+        }
+
+        qaList = items.sort((a, b) => a.date.localeCompare(b.date));
+        qaMap = {};
+        qaList.forEach(item => { qaMap[item.date] = item; });
+
+        statusEl.innerHTML = `<span class="sync-dot ok"></span>已從資料庫同步（共 ${qaList.length} 篇問答）`;
+        renderCalendar();
+        renderIndex();
+
+        // 檢查網址是否有指定 ?date=YYYY-MM-DD
+        const params = new URLSearchParams(window.location.search);
+        const paramDate = params.get("date");
+        if (paramDate && qaMap[paramDate]) {
+          openReader(paramDate, false);
+        }
+      } catch (err) {
+        statusEl.innerHTML = `<span class="sync-dot warn"></span>無法讀取（請確認權限）`;
+        renderCalendar();
+      }
+    }
+
+    function formatDate(year, month, day) {
+      return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+
+    function renderCalendar() {
+      document.getElementById("cal-month-title").textContent = `${currentYear} 年 ${currentMonth + 1} 月`;
+      const gridEl = document.getElementById("days-grid");
+      gridEl.innerHTML = "";
+
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        empty.className = "day-cell empty";
+        gridEl.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = formatDate(currentYear, currentMonth, day);
+        const qa = qaMap[dateStr];
+        if (qa) {
+          const btn = document.createElement("button");
+          btn.className = "day-cell has-qa";
+          btn.onclick = () => openReader(dateStr);
+          btn.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:4px;">
+              <span class="day-num">${day}</span>
+              <span class="day-badge">${qa.series || "真理"}</span>
+            </div>
+            <div class="day-title">${qa.title}</div>
+          `;
+          gridEl.appendChild(btn);
+        } else {
+          const cell = document.createElement("div");
+          cell.className = "day-cell";
+          cell.innerHTML = `<span class="day-num">${day}</span>`;
+          gridEl.appendChild(cell);
+        }
+      }
+    }
+
+    function changeMonth(delta) {
+      currentMonth += delta;
+      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      else if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      renderCalendar();
+    }
+
+    function renderIndex() {
+      const listEl = document.getElementById("index-list");
+      const keyword = document.getElementById("search-input").value.trim().toLowerCase();
+      listEl.innerHTML = "";
+
+      const filtered = qaList.filter(item =>
+        item.date.includes(keyword) ||
+        (item.series || "").toLowerCase().includes(keyword) ||
+        (item.category || "").toLowerCase().includes(keyword) ||
+        item.title.toLowerCase().includes(keyword) ||
+        (item.question || "").toLowerCase().includes(keyword)
+      );
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center; color:#6e6253; padding:24px;">找不到符合「${keyword}」的問答項目。</p>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "index-item";
+        btn.onclick = () => openReader(item.date);
+        btn.innerHTML = `
+          <div class="index-meta">
+            <span>${item.date}</span>
+            ${item.series ? `<span class="index-tag">${item.series}</span>` : ""}
+            ${item.category ? `<span class="index-tag">${item.category}</span>` : ""}
+          </div>
+          <h3>${item.title}</h3>
+        `;
+        listEl.appendChild(btn);
+      });
+    }
+
+    function openReader(dateStr, updateUrl = true) {
+      const qa = qaMap[dateStr];
+      if (!qa) return;
+      currentDateStr = dateStr;
+
+      // 切換視圖
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("panel-reader").classList.add("active");
+      document.getElementById("main-tabs").style.display = "none";
+
+      // 同步月曆年月
+      const [y, m] = dateStr.split("-").map(Number);
+      currentYear = y;
+      currentMonth = m - 1;
+
+      if (updateUrl) {
+        const url = new URL(window.location);
+        url.searchParams.set("date", dateStr);
+        window.history.pushState({}, "", url);
+      }
+
+      // 解答分段
+      const answerHtml = (qa.answer || "")
+        .split(/\\n|\n/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => `<p>${line}</p>`)
+        .join("");
+
+      document.getElementById("reader-content").innerHTML = `
+        <div class="meta-row">
+          <span class="badge-date">${qa.date}</span>
+          ${qa.series ? `<span class="badge-series">${qa.series}</span>` : ""}
+          ${qa.category ? `<span class="badge-cat">${qa.category}</span>` : ""}
+        </div>
+        <h2 class="article-title">${qa.title}</h2>
+        ${qa.question ? `
+          <div class="qa-box">
+            <div class="qa-label">提問（Q）</div>
+            <div class="qa-question">${qa.question}</div>
+          </div>
+        ` : ""}
+        <div class="answer-section">
+          <h3>核心解答（A）</h3>
+          ${answerHtml}
+        </div>
+        ${qa.quote ? `<div class="quote-block">「${qa.quote}」</div>` : ""}
+        ${qa.reflection ? `
+          <div class="reflection-box">
+            <h4>今日默想與思考</h4>
+            <p style="margin-bottom:0;">${qa.reflection}</p>
+          </div>
+        ` : ""}
+      `;
+
+      // 上一篇 / 下一篇
+      const idx = qaList.findIndex(item => item.date === dateStr);
+      const prevBtn = document.getElementById("prev-day-btn");
+      const nextBtn = document.getElementById("next-day-btn");
+
+      if (idx > 0) {
+        const prev = qaList[idx - 1];
+        prevBtn.disabled = false;
+        prevBtn.innerHTML = `<small>上一篇（${prev.date}）</small><span>${prev.title}</span>`;
+        prevBtn.onclick = () => openReader(prev.date);
+      } else {
+        prevBtn.disabled = true;
+        prevBtn.innerHTML = `<small>上一篇</small><span>已經是第一篇</span>`;
+      }
+
+      if (idx < qaList.length - 1) {
+        const next = qaList[idx + 1];
+        nextBtn.disabled = false;
+        nextBtn.innerHTML = `<small>下一篇（${next.date}）</small><span>${next.title}</span>`;
+        nextBtn.onclick = () => openReader(next.date);
+      } else {
+        nextBtn.disabled = true;
+        nextBtn.innerHTML = `<small>下一篇</small><span>敬請期待後續更新</span>`;
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeReader() {
+      const url = new URL(window.location);
+      url.searchParams.delete("date");
+      window.history.pushState({}, "", url);
+
+      document.getElementById("main-tabs").style.display = "flex";
+      switchTab("calendar");
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`panel-${tabName}`).classList.add("active");
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+    }
+
+    function copyShareLink() {
+      const btn = document.getElementById("copy-link-btn");
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        btn.textContent = "已複製連結！";
+        setTimeout(() => { btn.textContent = "複製今日連結"; }, 2000);
+      });
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

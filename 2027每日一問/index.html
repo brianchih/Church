@@ -758,18 +758,12 @@
       });
     }
 
-   // 全站跨裝置訪客計數器（透過您自己的 Google Apps Script + 試算表）
-    const VISITOR_COUNTER_URL = "把剛剛複製的_exec_網址貼在這裡";
+// 全站跨裝置訪客計數器（透過您自己的 Google Apps Script + 試算表）
+    const VISITOR_COUNTER_URL = "https://script.google.com/macros/s/AKfycbzcf1NqWrtZO4Pc2wWrXy4xtbPuLkOMujLD-bEYYAR1L-v3MwyZfD82KO5i6kCcJrtK/exec";
 
     async function updateVisitorCounter() {
       const el = document.getElementById("vc-count");
-      if (!VISITOR_COUNTER_URL || VISITOR_COUNTER_URL.includes("https://script.google.com/macros/s/AKfycbzcf1NqWrtZO4Pc2wWrXy4xtbPuLkOMujLD-bEYYAR1L-v3MwyZfD82KO5i6kCcJrtK/exec")) {
-        el.textContent = "待設定";
-        return;
-      }
-
       try {
-        // 用時間戳記防止快取，不加 cache: "no-store" 以避免觸發 CORS 阻擋
         const sep = VISITOR_COUNTER_URL.includes("?") ? "&" : "?";
         const url = `${VISITOR_COUNTER_URL}${sep}t=${Date.now()}`;
         const res = await fetch(url);

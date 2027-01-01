@@ -769,10 +769,10 @@
       }
 
       try {
-        const res = await fetch(VISITOR_COUNTER_URL, {
-          method: "GET",
-          cache: "no-store"
-        });
+        // 用時間戳記防止快取，不加 cache: "no-store" 以避免觸發 CORS 阻擋
+        const sep = VISITOR_COUNTER_URL.includes("?") ? "&" : "?";
+        const url = `${VISITOR_COUNTER_URL}${sep}t=${Date.now()}`;
+        const res = await fetch(url);
         if (!res.ok) throw new Error("計數服務回應異常");
         const data = await res.json();
         if (typeof data.count === "number") {
@@ -781,8 +781,10 @@
         }
         throw new Error("回傳格式異常");
       } catch (err) {
+        console.error("計數器錯誤：", err);
         el.textContent = "統計中";
       }
+    }
     }
 
     loadData();

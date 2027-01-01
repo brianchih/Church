@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 敬畏耶和華是智慧的開端，認識至聖者便是聰明</title>
   <style>
-  <style>
     :root {
       --bg-paper: #f8f5ee;
       --bg-card: #fffdf8;
@@ -714,81 +713,4 @@
 
       // 上一篇 / 下一篇
       const idx = qaList.findIndex(item => item.date === dateStr);
-      const prevBtn = document.getElementById("prev-day-btn");
-      const nextBtn = document.getElementById("next-day-btn");
-
-      if (idx > 0) {
-        const prev = qaList[idx - 1];
-        prevBtn.disabled = false;
-        prevBtn.innerHTML = `<small>上一篇（${prev.date}）</small><span>${prev.title}</span>`;
-        prevBtn.onclick = () => openReader(prev.date);
-      } else {
-        prevBtn.disabled = true;
-        prevBtn.innerHTML = `<small>上一篇</small><span>已經是第一篇</span>`;
-      }
-
-      if (idx < qaList.length - 1) {
-        const next = qaList[idx + 1];
-        nextBtn.disabled = false;
-        nextBtn.innerHTML = `<small>下一篇（${next.date}）</small><span>${next.title}</span>`;
-        nextBtn.onclick = () => openReader(next.date);
-      } else {
-        nextBtn.disabled = true;
-        nextBtn.innerHTML = `<small>下一篇</small><span>敬請期待後續更新</span>`;
-      }
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function closeReader() {
-      const url = new URL(window.location);
-      url.searchParams.delete("date");
-      window.history.pushState({}, "", url);
-
-      document.getElementById("main-tabs").style.display = "flex";
-      switchTab("calendar");
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(`panel-${tabName}`).classList.add("active");
-      document.getElementById(`tab-${tabName}`).classList.add("active");
-    }
-
-    function copyShareLink() {
-      const btn = document.getElementById("copy-link-btn");
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        btn.textContent = "已複製連結！";
-        setTimeout(() => { btn.textContent = "複製今日連結"; }, 2000);
-      });
-    }
-
-// 全站跨裝置訪客計數器（透過您自己的 Google Apps Script + 試算表）
-    const VISITOR_COUNTER_URL = "https://script.google.com/macros/s/AKfycbzcf1NqWrtZO4Pc2wWrXy4xtbPuLkOMujLD-bEYYAR1L-v3MwyZfD82KO5i6kCcJrtK/exec";
-
-    async function updateVisitorCounter() {
-      const el = document.getElementById("vc-count");
-      try {
-        const sep = VISITOR_COUNTER_URL.includes("?") ? "&" : "?";
-        const url = `${VISITOR_COUNTER_URL}${sep}t=${Date.now()}`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error("計數服務回應異常");
-        const data = await res.json();
-        if (typeof data.count === "number") {
-          el.textContent = data.count.toLocaleString("zh-TW");
-          return;
-        }
-        throw new Error("回傳格式異常");
-      } catch (err) {
-        console.error("計數器錯誤：", err);
-        el.textContent = "統計中";
-      }
-    }
-    
-
-    loadData();
-    updateVisitorCounter();
-  </script>
-</body>
-</html>
+      const prevBtn

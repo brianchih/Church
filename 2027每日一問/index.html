@@ -81,13 +81,14 @@
     .tabs {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 24px;
       font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
     }
 
     .tab-btn {
-      padding: 9px 22px;
+      padding: 9px 20px;
       border: 1px solid var(--border-soft);
       background: var(--bg-card);
       color: var(--ink-muted);
@@ -249,6 +250,105 @@
       font-size: 0.76rem;
     }
     .index-item h3 { font-size: 1.12rem; color: var(--accent-ink); font-family: "Noto Serif TC", Georgia, serif; }
+
+    /* Ask Panel */
+    .ask-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 6px 24px rgba(44, 36, 27, 0.05);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .ask-card h2 {
+      font-size: 1.4rem;
+      color: var(--accent-ink);
+      margin-bottom: 8px;
+    }
+    .ask-card .ask-desc {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+    .ask-textarea, .ask-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink-dark);
+      font-size: 0.98rem;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+      margin-bottom: 12px;
+    }
+    .ask-textarea:focus, .ask-input:focus { outline: none; border-color: var(--accent-gold); }
+    .ask-textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+
+    .ask-matches {
+      margin: 12px 0 18px;
+      padding: 14px 16px;
+      background: var(--bg-paper);
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      display: none;
+    }
+    .ask-matches-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+
+    .ask-submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .ask-note {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+    .ask-btn {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent-ink);
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+    .ask-btn:hover:not(:disabled) { background: var(--accent-gold); }
+    .ask-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .ask-feedback {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+      display: none;
+    }
+    .ask-feedback.ok {
+      display: block;
+      background: #edf5ee;
+      border-left: 4px solid #2e7d32;
+      color: #1f4d23;
+    }
+    .ask-feedback.err {
+      display: block;
+      background: #fdf2f2;
+      border-left: 4px solid #c62828;
+      color: #7f1d1d;
+    }
 
     /* Reader View */
     .reader-container { max-width: 820px; margin: 0 auto; }
@@ -436,6 +536,7 @@
     <div class="tabs" id="main-tabs">
       <button class="tab-btn active" id="tab-calendar" onclick="switchTab('calendar')">月曆模式</button>
       <button class="tab-btn" id="tab-index" onclick="switchTab('index')">問題索引目錄</button>
+      <button class="tab-btn" id="tab-ask" onclick="switchTab('ask')">我要提問</button>
     </div>
 
     <!-- 月曆檢視 -->
@@ -463,6 +564,43 @@
         oninput="renderIndex()"
       />
       <div class="index-list" id="index-list"></div>
+    </section>
+
+    <!-- 我要提問檢視 -->
+    <section id="panel-ask" class="panel">
+      <div class="ask-card">
+        <h2>把你的疑問放進木匠鋪</h2>
+        <p class="ask-desc">先輸入你想問的問題，系統會先幫你從<strong>已發佈的問答</strong>裡找找看；如果還沒有對應的解答，隨時可以送出，合適的題目將會在未來排入每日一問。</p>
+
+        <textarea
+          id="ask-question"
+          class="ask-textarea"
+          maxlength="300"
+          placeholder="例如：為什麼聖經說要饒恕傷害我的人？／科學跟信仰真的衝突嗎？（最多 300 字）"
+          oninput="matchPublishedQA()"
+        ></textarea>
+
+        <!-- 即時推薦已發佈的相關問答 -->
+        <div class="ask-matches" id="ask-matches">
+          <div class="ask-matches-title">先看看這幾篇已發佈的問答，或許有你想找的方向：</div>
+          <div class="index-list" id="ask-matches-list"></div>
+        </div>
+
+        <input
+          type="text"
+          id="ask-nickname"
+          class="ask-input"
+          maxlength="30"
+          placeholder="你的暱稱（選填，留白將顯示為「匿名朋友」）"
+        />
+
+        <div class="ask-submit-row">
+          <span class="ask-note">未來公開整理時會隱藏所有個人資訊，請避免寫入真實姓名或私人隱私。</span>
+          <button class="ask-btn" id="ask-submit-btn" onclick="submitQuestion()">放進木桌抽屜</button>
+        </div>
+
+        <div class="ask-feedback" id="ask-feedback"></div>
+      </div>
     </section>
 
     <!-- 單日閱讀檢視 -->
@@ -494,6 +632,8 @@
   <script>
     // 讀取「QA內容」工作表的 CSV 接口
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/19OsB3RBqf83mZvK0xYua4ydYk9E5IQMDoi-h1dBSWXs/gviz/tq?tqx=out:csv&sheet=QA%E5%85%A7%E5%AE%B9";
+    // 您的 Google Apps Script 部署網址（同時負責訪客計數與寫入讀者提問）
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcf1NqWrtZO4Pc2wWrXy4xtbPuLkOMujLD-bEYYAR1L-v3MwyZfD82KO5i6kCcJrtK/exec";
 
     let qaList = [];
     let qaMap = {};
@@ -538,17 +678,15 @@
         const csvText = await res.text();
         const rows = parseCSV(csvText);
 
-        // 取得使用者當地的今日日期字串（格式：YYYY-MM-DD）
         const now = new Date();
         const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
 
         const items = [];
         for (let i = 1; i < rows.length; i++) {
           const [dateRaw = "", series = "", category = "", title = "", question = "", answer = "", quote = "", reflection = ""] = rows[i];
           const date = normalizeDate(dateRaw);
           if (!date || !title) continue;
-          // 只顯示日期小於或等於今天的問答（若您自己測試想偷看全部，可暫時在網址加上 ?preview=1）
-          const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
           if (!isPreview && date > todayStr) continue;
           items.push({ date, series, category, title, question, answer, quote, reflection });
         }
@@ -561,7 +699,6 @@
         renderCalendar();
         renderIndex();
 
-        // 檢查網址是否有指定 ?date=YYYY-MM-DD
         const params = new URLSearchParams(window.location.search);
         const paramDate = params.get("date");
         if (paramDate && qaMap[paramDate]) {
@@ -656,17 +793,122 @@
       });
     }
 
+    // 在「我要提問」中即時比對已發佈的問答
+    function matchPublishedQA() {
+      const input = document.getElementById("ask-question").value.trim();
+      const box = document.getElementById("ask-matches");
+      const listEl = document.getElementById("ask-matches-list");
+
+      if (input.length < 2 || qaList.length === 0) {
+        box.style.display = "none";
+        listEl.innerHTML = "";
+        return;
+      }
+
+      // 依空白或常見標點切出關鍵詞，取長度 >= 2 的詞彙比對
+      const tokens = input
+        .toLowerCase()
+        .split(/[\s，。？！、；：?.,!;:'"()（）]+/)
+        .filter(t => t.length >= 2);
+      const searchTerms = tokens.length > 0 ? tokens : [input.toLowerCase()];
+
+      const scored = qaList.map(item => {
+        const haystack = `${item.title} ${item.category} ${item.question} ${item.answer}`.toLowerCase();
+        let score = 0;
+        if (haystack.includes(input.toLowerCase())) score += 5;
+        searchTerms.forEach(term => {
+          if (item.title.toLowerCase().includes(term)) score += 3;
+          else if (haystack.includes(term)) score += 1;
+        });
+        return { item, score };
+      })
+      .filter(x => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+
+      if (scored.length === 0) {
+        box.style.display = "none";
+        listEl.innerHTML = "";
+        return;
+      }
+
+      listEl.innerHTML = "";
+      scored.forEach(({ item }) => {
+        const btn = document.createElement("button");
+        btn.className = "index-item";
+        btn.onclick = () => openReader(item.date);
+        btn.innerHTML = `
+          <div class="index-meta">
+            <span>${item.date}</span>
+            ${item.category ? `<span class="index-tag">${item.category}</span>` : ""}
+          </div>
+          <h3>${item.title}</h3>
+        `;
+        listEl.appendChild(btn);
+      });
+      box.style.display = "block";
+    }
+
+    // 送出讀者提問至 Google 試算表「讀者提問」分頁
+    async function submitQuestion() {
+      const qEl = document.getElementById("ask-question");
+      const nEl = document.getElementById("ask-nickname");
+      const btn = document.getElementById("ask-submit-btn");
+      const fb = document.getElementById("ask-feedback");
+
+      const question = qEl.value.trim();
+      const nickname = nEl.value.trim();
+
+      fb.className = "ask-feedback";
+      fb.textContent = "";
+
+      if (question.length < 3) {
+        fb.className = "ask-feedback err";
+        fb.textContent = "請多寫幾個字，讓我能更清楚理解你的疑問喔。";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "收件中...";
+
+      try {
+        const params = new URLSearchParams({
+          action: "ask",
+          question: question,
+          nickname: nickname,
+          t: String(Date.now())
+        });
+        const res = await fetch(`${APPS_SCRIPT_URL}?${params.toString()}`);
+        if (!res.ok) throw new Error("網路回應異常");
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "寫入失敗");
+
+        qEl.value = "";
+        nEl.value = "";
+        document.getElementById("ask-matches").style.display = "none";
+        fb.className = "ask-feedback ok";
+        fb.textContent = "你的問題已經安靜收進木桌的抽屜裡了。木匠會細心閱讀，合適的題目將會在未來排入每日一問。";
+      } catch (err) {
+        console.error("提問送出錯誤：", err);
+        fb.className = "ask-feedback err";
+        fb.textContent = "目前收件稍有阻礙，請稍後再試一次。";
+      } finally {
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = "放進木桌抽屜";
+        }, 3000);
+      }
+    }
+
     function openReader(dateStr, updateUrl = true) {
       const qa = qaMap[dateStr];
       if (!qa) return;
       currentDateStr = dateStr;
 
-      // 切換視圖
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.getElementById("panel-reader").classList.add("active");
       document.getElementById("main-tabs").style.display = "none";
 
-      // 同步月曆年月
       const [y, m] = dateStr.split("-").map(Number);
       currentYear = y;
       currentMonth = m - 1;
@@ -677,7 +919,6 @@
         window.history.pushState({}, "", url);
       }
 
-      // 解答分段
       const answerHtml = (qa.answer || "")
         .split(/\\n|\n/)
         .map(line => line.trim())
@@ -711,7 +952,6 @@
         ` : ""}
       `;
 
-      // 上一篇 / 下一篇
       const idx = qaList.findIndex(item => item.date === dateStr);
       const prevBtn = document.getElementById("prev-day-btn");
       const nextBtn = document.getElementById("next-day-btn");
@@ -763,15 +1003,10 @@
       });
     }
 
-    // 全站跨裝置訪客計數器（透過您自己的 Google Apps Script + 試算表）
-    const VISITOR_COUNTER_URL = "https://script.google.com/macros/s/AKfycbzcf1NqWrtZO4Pc2wWrXy4xtbPuLkOMujLD-bEYYAR1L-v3MwyZfD82KO5i6kCcJrtK/exec";
-
     async function updateVisitorCounter() {
       const el = document.getElementById("vc-count");
       try {
-        // 用時間戳記防止快取，不加 cache: "no-store" 以避免觸發 CORS 阻擋
-        const sep = VISITOR_COUNTER_URL.includes("?") ? "&" : "?";
-        const url = `${VISITOR_COUNTER_URL}${sep}t=${Date.now()}`;
+        const url = `${APPS_SCRIPT_URL}?action=count&t=${Date.now()}`;
         const res = await fetch(url);
         if (!res.ok) throw new Error("計數服務回應異常");
         const data = await res.json();

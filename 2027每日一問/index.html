@@ -10,11 +10,6 @@
       --bg-card: #fffdf8;
       --ink-dark: #2c241b;
       --ink-muted: #6e6253;
-      --accent-gold: #9a7438;
-      --accent-gold-light: #efe6d5;
-      --border-soft: #e2d8c5;
-      --accent-ink: #1f3a4d;
-    }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -763,14 +758,22 @@
       });
     }
 
-    // 全站跨裝置訪客計數器（使用 CounterAPI 免費接口，並附本地端備援）
+   // 全站跨裝置訪客計數器（透過您自己的 Google Apps Script + 試算表）
+    const VISITOR_COUNTER_URL = "把剛剛複製的_exec_網址貼在這裡";
+
     async function updateVisitorCounter() {
       const el = document.getElementById("vc-count");
-      const NAMESPACE = "brianchih-truth-2027";
-      const KEY = "homepage-visits";
+      if (!VISITOR_COUNTER_URL || VISITOR_COUNTER_URL.includes("https://script.google.com/macros/s/AKfycbzcf1NqWrtZO4Pc2wWrXy4xtbPuLkOMujLD-bEYYAR1L-v3MwyZfD82KO5i6kCcJrtK/exec")) {
+        el.textContent = "待設定";
+        return;
+      }
+
       try {
-        const res = await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/up`);
-        if (!res.ok) throw new Error("計數服務暫時無回應");
+        const res = await fetch(VISITOR_COUNTER_URL, {
+          method: "GET",
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error("計數服務回應異常");
         const data = await res.json();
         if (typeof data.count === "number") {
           el.textContent = data.count.toLocaleString("zh-TW");
@@ -778,11 +781,7 @@
         }
         throw new Error("回傳格式異常");
       } catch (err) {
-        // 若外部計數 API 無法連線，退回使用瀏覽器本地紀錄避免空白
-        const localKey = "truth2027_local_visits";
-        const count = (parseInt(localStorage.getItem(localKey) || "0", 10) || 0) + 1;
-        localStorage.setItem(localKey, String(count));
-        el.textContent = count.toLocaleString("zh-TW");
+        el.textContent = "統計中";
       }
     }
 

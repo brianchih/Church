@@ -923,7 +923,12 @@
         .split(/\\n|\n/)
         .map(line => line.trim())
         .filter(Boolean)
-        .map(line => `<p>${line.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}</p>`)
+        .map(line => {
+          const formatted = line
+            .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*(.*?)\*/g, "<em>$1</em>");
+          return `<p>${formatted}</p>`;
+        })
         .join("");
 
       document.getElementById("reader-content").innerHTML = `

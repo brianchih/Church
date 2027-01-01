@@ -637,9 +637,18 @@
 
     let qaList = [];
     let qaMap = {};
-    let currentYear = 2027;
-    let currentMonth = 0; // 0 = 1 月
+    // 自動開啟使用者當下的年份與月份
+    const initNow = new Date();
+    let currentYear = initNow.getFullYear();
+    let currentMonth = initNow.getMonth(); // 0 = 1 月
     let currentDateStr = null;
+
+    // 統一將 **粗體** 與 *斜體* 轉換為 HTML 標籤
+    function formatMd(str) {
+      return (str || "")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.*?)\*/g, "<em>$1</em>");
+    }
 
     function parseCSV(text) {
       const rows = [];
@@ -805,7 +814,6 @@
         return;
       }
 
-      // 依空白或常見標點切出關鍵詞，取長度 >= 2 的詞彙比對
       const tokens = input
         .toLowerCase()
         .split(/[\s，。？！、；：?.,!;:'"()（）]+/)
@@ -923,12 +931,7 @@
         .split(/\\n|\n/)
         .map(line => line.trim())
         .filter(Boolean)
-        .map(line => {
-          const formatted = line
-            .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-            .replace(/\*(.*?)\*/g, "<em>$1</em>");
-          return `<p>${formatted}</p>`;
-        })
+        .map(line => `<p>${formatMd(line)}</p>`)
         .join("");
 
       document.getElementById("reader-content").innerHTML = `
@@ -941,18 +944,18 @@
         ${qa.question ? `
           <div class="qa-box">
             <div class="qa-label">提問（Q）</div>
-            <div class="qa-question">${qa.question}</div>
+            <div class="qa-question">${formatMd(qa.question)}</div>
           </div>
         ` : ""}
         <div class="answer-section">
           <h3>核心解答（A）</h3>
           ${answerHtml}
         </div>
-        ${qa.quote ? `<div class="quote-block">「${qa.quote}」</div>` : ""}
+        ${qa.quote ? `<div class="quote-block">「${formatMd(qa.quote)}」</div>` : ""}
         ${qa.reflection ? `
           <div class="reflection-box">
             <h4>今日默想與思考</h4>
-            <p style="margin-bottom:0;">${qa.reflection}</p>
+            <p style="margin-bottom:0;">${formatMd(qa.reflection)}</p>
           </div>
         ` : ""}
       `;
@@ -990,6 +993,7 @@
       window.history.pushState({}, "", url);
 
       document.getElementById("main-tabs").style.display = "flex";
+      renderCalendar();
       switchTab("calendar");
     }
 
